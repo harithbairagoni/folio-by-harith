@@ -180,7 +180,7 @@ function Sequence({ kind, filter, render, overrideBeats }: {
   const steps = overrideBeats ?? beats[kind];
   const end = steps.length - 1;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const sceneProgress = useSpring(scrollYProgress, { stiffness: 240, damping: 32, mass: .5 });
+  const sceneProgress = useSpring(scrollYProgress, { stiffness: 500, damping: 32, mass: .5 });
   const phase = useTransform(sceneProgress, [0, stageEdge, 1 - stageEdge, 1], [0, 0, end, end]);
   const entry = useTransform(scrollYProgress, [0, .13], [.45, 1]);
   const manualPhase = useMotionValue(0);
@@ -316,9 +316,9 @@ function Metrics({ items }: { items: [string,string][] }) {
 export default function ExperienceStories() {
   const [nomination, setNomination] = useState(false);
   return <section id="experience" className="experience-section visual-experience">
-    <div className="experience-preface section-pad"><p>Experience</p><h2>From the field<br /><span>to the decision.</span></h2><span>Plant operations, land verification and political research.</span></div>
+    <div className="experience-preface section-pad"><p>Experience</p><h2>From the plant floor<br /><span>to the briefing room.</span></h2><span>I’ve coordinated equipment installations, investigated property records and prepared briefs for elected leaders.</span></div>
     <article className="visual-chapter ethanol-chapter" id="ethanol">
-      <ChapterHeading frame="ethanol-foundations"><div><span className="experience-company">Vivek Bio Products</span><h3>Building an<br /><em>ethanol plant.</em></h3></div><div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Jul 2025</span><p>I coordinated 20+ vendors across the build of a ₹152 crore ethanol facility, with 95%+ schedule adherence.</p></div></ChapterHeading>
+      <ChapterHeading frame="ethanol-foundations"><div><span className="experience-company">Vivek Bio Products</span><h3>Building an<br /><em>ethanol plant.</em></h3></div><div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Jul 2025</span><p>I coordinated 20+ vendors across civil works and equipment installation at a ₹152 crore ethanol facility.</p></div></ChapterHeading>
       <Sequence kind="ethanol" render={(beat, phase, still) => <PlantGraphic beat={beat} phase={phase} still={still} />} />
       <Detail id="ethanol-deliverable"><Metrics items={[["₹152 Cr","ethanol facility"],["20+","vendors coordinated"],["95%+","schedule adherence"]]} /><div className="detail-columns"><div><h4>Project coordination</h4><p>I worked across site readiness, installation sequencing, vendor coordination and clearance requirements, keeping dependencies and handoffs visible.</p></div><div><h4>Commissioning readiness</h4><p>My résumé reports a 20% improvement in commissioning readiness, a 30% reduction in bottlenecks and a 25% productivity improvement. The animation explains the kind of coordination involved; it does not simulate those results.</p></div></div></Detail>
     </article>

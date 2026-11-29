@@ -1,5 +1,5 @@
 import { Fragment, useRef } from "react";
-import { motion, useInView, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useInView, useTransform, type MotionValue } from "motion/react";
 import portfolio from "../../portfolio.json";
 import type { Kind } from "../data/experience-beats";
 import "./experience-film.css";
@@ -87,17 +87,16 @@ export default function ExperienceFilm({ kind, phase, still, beat }: {
   const nearby = useInView(ref, { once: true, margin: "500px" });
   const { company, shots, zoom, focus } = stories[kind];
   const files = portfolio.experience.find(item => item.company === company)!.shots!;
-  const playhead = useSpring(phase, { stiffness: 550, damping: 47, restDelta: .002 });
   const stops = zoom.map((_, index) => index);
-  const scale = useTransform(playhead, stops, zoom);
-  const transformOrigin = useTransform(playhead, stops, focus);
+  const scale = useTransform(phase, stops, zoom);
+  const transformOrigin = useTransform(phase, stops, focus);
   const shotIndex = shots.reduce((index, shot, i) => beat >= (shot.reveal[0] + shot.reveal[1]) / 2 ? i : index, 0);
   return <figure ref={ref} className={`story-art experience-film film-${kind}`}>
     <div className="film-screen" role="img" aria-label={shots[shotIndex].alt}>
       <div className="film-crop" aria-hidden="true">
         <motion.div className="film-camera" style={still ? undefined : { scale, transformOrigin }}>
           {shots.map((shot, index) => (index === 0 || nearby) && <Fragment key={index}>
-            <FilmFrame file={files[shot.source]} shot={shot} kind={kind} phase={playhead} still={still} beat={beat} />
+            <FilmFrame file={files[shot.source]} shot={shot} kind={kind} phase={phase} still={still} beat={beat} />
           </Fragment>)}
         </motion.div>
       </div>

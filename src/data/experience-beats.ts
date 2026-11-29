@@ -3,23 +3,23 @@ export type Kind = "ethanol" | "land" | "research";
 
 export const beats: Record<Kind, Beat[]> = {
   ethanol: [
-    { title: "Overview", action: "One plant, three workstreams.", summary: "I coordinated civil works, mechanical installation and statutory clearances for an ethanol facility." },
-    { title: "Civil works", action: "Prepare the site for installation.", summary: "I tracked foundation and site readiness so equipment teams could see what needed to be ready before installation." },
-    { title: "Mechanical", action: "Sequence equipment and handoffs.", summary: "I coordinated vendors and site teams around equipment delivery, installation and interfaces." },
-    { title: "Clearances", action: "Track what still needed review.", summary: "I kept documentation, clearance requirements and follow-up visible alongside the work they affected." },
+    { title: "Overview", action: "What had to be ready before installation?", summary: "I coordinated civil works, mechanical installation and statutory clearances for an ethanol facility." },
+    { title: "Civil works", action: "Start with the foundations.", summary: "I tracked which foundations were ready so the mechanical team could plan its next installation." },
+    { title: "Mechanical", action: "Match deliveries to site readiness.", summary: "I worked with vendors and site crews to line up equipment deliveries with the installation sequence." },
+    { title: "Clearances", action: "Keep clearances on the schedule.", summary: "I tracked outstanding documents against the site work each clearance affected." },
     { title: "Integration", action: "20+ vendors. One schedule.", summary: "I tracked dependencies across site teams and vendors. The project recorded 95%+ schedule adherence." },
   ],
   land: [
-    { title: "Records", action: "Trace the ownership record.", summary: "I organized ownership, revenue and encumbrance records so missing evidence could be followed up." },
+    { title: "Records", action: "What does the paperwork establish?", summary: "I traced the ownership chain through revenue and encumbrance records and flagged gaps for follow-up." },
     { title: "Field & GIS", action: "Compare records with the site.", summary: "Field surveys and GIS observations gave the team a second view of boundaries, access and usable land." },
-    { title: "Specialists", action: "Connect the verification work.", summary: "I coordinated documentary, field, GIS and legal work so specialists could review their findings together." },
-    { title: "Report", action: "40% shorter turnaround.", summary: "I brought the findings and open questions into one property report. Connecting the reviews cut verification turnaround by 40%." },
+    { title: "Specialists", action: "Bring the discrepancy to the right specialist.", summary: "I brought the survey and records teams together and routed legal questions to specialist reviewers." },
+    { title: "Report", action: "Give the buyer a usable report.", summary: "I brought the findings and open questions into one property report. Connecting the reviews cut verification turnaround by 40%." },
   ],
   research: [
-    { title: "Scope", action: "Start with the constituency.", summary: "I researched 15 constituencies during the 2023 Telangana Assembly elections." },
-    { title: "Sources", action: "Gather different perspectives.", summary: "I brought together constituency research, field and community observations, and policy and media sources." },
-    { title: "Synthesis", action: "Build a briefing point.", summary: "I organized the material into a question, the evidence behind it, and the implication for leadership." },
-    { title: "Brief", action: "Prepare leadership for the conversation.", summary: "I prepared briefing notes for ministers and MLCs that supported debate preparation, media messaging and campaign narratives." },
+    { title: "Scope", action: "15 constituencies, one election.", summary: "I researched 15 constituencies during the 2023 Telangana Assembly elections." },
+    { title: "Sources", action: "Read the field notes alongside the coverage.", summary: "I brought together constituency research, field and community observations, and policy and media sources." },
+    { title: "Synthesis", action: "What does the evidence support?", summary: "I organized the material into a question, the evidence behind it, and the implication for leadership." },
+    { title: "Brief", action: "Put the brief to work.", summary: "I wrote briefing notes for ministers and members of the Legislative Council preparing for debates and media conversations." },
   ],
 };
 
