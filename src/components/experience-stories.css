@@ -116,12 +116,12 @@
 .clearance-review span { color: #e0e4ce; }
 .chapter-bridge { height: clamp(85px, 17vw, 180px); overflow: clip; display: grid; place-items: center; }
 .bridge-land { background: linear-gradient(#263b32 0%, #838977 50%, #f3eddf 100%); }
-.bridge-research { background: linear-gradient(#f3eddf 0%, #e6e9dd 100%); }
+.bridge-ethanol { background: linear-gradient(#e6e9dd 0%, #263b32 100%); }
 .chapter-bridge svg { width: min(86%, 850px); height: 155%; }
 .bridge-grid { stroke: #f3ebd782; }
 .bridge-line { stroke: #f5c17b; stroke-width: 2.5; }
-.bridge-research .bridge-grid { stroke: #84947d69; }
-.bridge-research .bridge-line { stroke: #96542f; }
+.bridge-ethanol .bridge-grid { stroke: #84947d69; }
+.bridge-ethanol .bridge-line { stroke: #96542f; }
 
 .land-art { background: #e6e8d8; border-radius: 4px; }
 .land-art .art-note,.research-art .art-note { left:20px; right:20px; bottom:12px; font-size:9px; }
