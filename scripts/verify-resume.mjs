@@ -60,12 +60,18 @@ try {
         document.querySelector(".document-preview").scrollHeight,
     }));
     if (layout.overflow) throw new Error(`${name}: horizontal overflow`);
-    await page
-      .getByRole("button", {
-        name: "Replay the printing animation",
-        exact: true,
-      })
-      .click();
+    if (await page.getByText("Inside the page", { exact: true }).count())
+      throw new Error(`${name}: removed contents section still appears`);
+    const replay = page.locator(".printer-view").getByRole("button", {
+      name: "Replay the printing animation",
+    });
+    if (reducedMotion === "reduce") {
+      if (await replay.count()) throw new Error("Replay available in reduced motion");
+    } else {
+      await replay.click();
+      await page.locator(".printer-screen").getByText("PRINTING").waitFor({ state: "attached" });
+      await page.locator(".printer-screen").getByText("READY").waitFor({ state: "attached" });
+    }
     await page
       .getByRole("button", { name: "Read résumé", exact: true })
       .click();
@@ -82,14 +88,6 @@ try {
     await page.keyboard.press("Escape");
     if (await dialog.isVisible())
       throw new Error(`${name}: Escape did not close dialog`);
-    await page.getByRole("button", { name: "Skills", exact: true }).click();
-    if (
-      !(await dialog
-        .getByRole("heading", { name: "Skills", exact: true })
-        .isVisible())
-    )
-      throw new Error(`${name}: section navigation failed`);
-    await dialog.getByRole("button", { name: "Close résumé" }).click();
     const downloadEvent = page.waitForEvent("download");
     await page
       .getByRole("link", { name: "Download résumé PDF", exact: true })
@@ -118,7 +116,7 @@ try {
       name,
       ...layout,
       sections: resume.sections.length,
-      reader: "same-tab navigation, open, close and jump passed",
+      reader: "same-tab navigation, open and close passed",
       download: download.suggestedFilename(),
       original: "byte-for-byte identical",
     });

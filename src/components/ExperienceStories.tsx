@@ -1,7 +1,10 @@
 import { Fragment, lazy, Suspense, useEffect, useRef, useState, type ReactNode, type CSSProperties } from "react";
-import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, Check, ClipboardList, FileSearch, Files, Flag, Landmark, MapPinned, MessageSquare, Plus, Truck, Users } from "lucide-react";
 import { beats, nominationBeats, type Beat, type Kind } from "../data/experience-beats";
+import { BlurFade } from "./ui/blur-fade";
+import LandComparison from "./LandComparison";
+import ResearchBriefScene from "./ResearchBriefScene";
 import ExperienceFilm from "./ExperienceFilm";
 import samples from "../data/work-samples.json";
 import "./experience-stories.css";
@@ -57,7 +60,11 @@ function PlantGraphic({ beat, phase, still }: { beat: number; phase: MotionValue
   const near = useInView(ref, { margin: "300px", once: true });
   return <div ref={ref} className="story-art plant-art" data-beat={beat} data-track={beat > 0 && beat < 4 ? beat - 1 : "all"}>
     <div className="story-plant-model">
-      <img className="story-plant-poster" src="/photos/plant-poster.webp" alt="Illustrative ethanol plant" width="730" height="560" loading="lazy" />
+      {still ? (
+        <ExperienceFilm kind="ethanol" phase={phase} still beat={beat} />
+      ) : (
+        <img className="story-plant-poster" src="/photos/plant-poster.webp" alt="Illustrative ethanol plant" width="730" height="560" loading="lazy" />
+      )}
       {near && !still && <Suspense fallback={null}><PlantScene phase={phase} /></Suspense>}
     </div>
     <div className="work-lanes">
@@ -70,7 +77,7 @@ function PlantGraphic({ beat, phase, still }: { beat: number; phase: MotionValue
       <div><strong>Clearance dependencies</strong><span>Requirements → review → follow-up</span></div>
     </div>
     <div className="plant-readiness"><Flag size={14} /> Readiness review · Open items tracked</div>
-    <span className="art-note">Illustrative sequence. Plant geometry and progress are conceptual.</span>
+    <span className="art-note">{still ? "Generated illustration." : "Illustrative plant geometry."}</span>
   </div>;
 }
 
@@ -153,7 +160,7 @@ function BeatCopy({ step, index, phase, active }: {
   step: Beat; index: number; phase: MotionValue<number>; active: boolean;
 }) {
   // Fade through a readable pose, keeping only one caption visible at a time.
-  const opacity = useTransform(phase, [index - .5, index - .29, index + .29, index + .5], [.72, 1, 1, .72]);
+  const opacity = useTransform(phase, [index - .5, index - .29, index + .29, index + .5], [0.4, 1, 1, 0.4]);
   const y = useTransform(phase, [index - .5, index - .29, index + .29, index + .5], [8, 0, 0, -8]);
   return <motion.div className="beat-copy" aria-hidden={!active} style={{ opacity, y }}>
     <h4>{step.action}</h4><p>{step.summary}</p>
@@ -168,12 +175,13 @@ function Sequence({ kind, filter, render, overrideBeats }: {
   const [shortViewport, setShortViewport] = useState(false);
   const [beat, setBeat] = useState(0);
   const [manualBeat, setManualBeat] = useState(0);
-  const [diagram, setDiagram] = useState(false);
+  const [view, setView] = useState<"story" | "illustration" | "diagram">("story");
   const manual = Boolean(reduced) || shortViewport;
   const steps = overrideBeats ?? beats[kind];
   const end = steps.length - 1;
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const phase = useTransform(scrollYProgress, [0, stageEdge, 1 - stageEdge, 1], [0, 0, end, end]);
+  const sceneProgress = useSpring(scrollYProgress, { stiffness: 240, damping: 32, mass: .5 });
+  const phase = useTransform(sceneProgress, [0, stageEdge, 1 - stageEdge, 1], [0, 0, end, end]);
   const entry = useTransform(scrollYProgress, [0, .13], [.45, 1]);
   const manualPhase = useMotionValue(0);
   const fullEntry = useMotionValue(1);
@@ -183,7 +191,7 @@ function Sequence({ kind, filter, render, overrideBeats }: {
     return previous === next ? previous : next;
   }));
   useEffect(() => {
-    const media = matchMedia("(max-height: 730px), (max-width: 540px) and (max-height: 779px)");
+    const media = matchMedia("(max-height: 730px), (max-width: 600px)");
     const update = () => setShortViewport(media.matches);
     update();
     media.addEventListener("change", update);
@@ -226,16 +234,22 @@ function Sequence({ kind, filter, render, overrideBeats }: {
           </div>
         </div>
         <div className="experience-visual">
-          {diagram || overrideBeats
-            ? <StoryMotion kind={kind} phase={manual ? manualPhase : phase} entry={manual ? fullEntry : entry}>
-                {render(active, manual ? manualPhase : phase, manual)}
-              </StoryMotion>
-            : <ExperienceFilm kind={kind} phase={manual ? manualPhase : phase} still={manual} beat={active} />}
-          {!overrideBeats && <div className={`film-caption film-caption-${kind}`}>
-            <span>{diagram ? "Workflow diagram" : "Generated illustration"}</span>
-            <button type="button" aria-pressed={diagram} onClick={() => setDiagram(value => !value)}>
-              {diagram ? "View illustrations" : "View workflow diagram"}
-            </button>
+          {view === "illustration" && !overrideBeats ? (
+            <ExperienceFilm kind={kind} phase={manual ? manualPhase : phase} still={manual} beat={active} />
+          ) : view === "story" && kind === "land" ? (
+            <LandComparison beat={active} phase={manual ? manualPhase : phase} />
+          ) : view === "story" && kind === "research" && !overrideBeats ? (
+            <ResearchBriefScene beat={active} phase={manual ? manualPhase : phase} />
+          ) : (
+            <StoryMotion kind={kind} phase={manual ? manualPhase : phase} entry={manual ? fullEntry : entry}>
+              {render(active, manual ? manualPhase : phase, manual)}
+            </StoryMotion>
+          )}
+          {!overrideBeats && <div className="scene-views" role="group" aria-label="Scene view">
+            {view === "illustration" && <span className="scene-credit">Generated illustration</span>}
+            <button aria-pressed={view === "story"} onClick={() => setView("story")}>Career story</button>
+            <button aria-pressed={view === "illustration"} onClick={() => setView("illustration")}>Illustrations</button>
+            {kind !== "ethanol" && <button aria-pressed={view === "diagram"} onClick={() => setView("diagram")}>Workflow diagram</button>}
           </div>}
         </div>
       </div>
@@ -248,25 +262,36 @@ function ChapterBridge({ kind }: { kind: "land" | "research" }) {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end 30%"] });
   const draw = useTransform(scrollYProgress, [.1, .94], [0, 1]);
-  const angle = useTransform(scrollYProgress, [0, 1], kind === "land" ? [0, -13] : [-13, 0]);
-  const plane = useTransform(scrollYProgress, [0, 1], kind === "land" ? [15, -12] : [-12, 8]);
+  const outline = useTransform(scrollYProgress, [0, .8], kind === "land"
+    ? ["M80 80 L220 80 L460 80 L600 80", "M80 80 L220 30 L460 90 L600 40"]
+    : ["M80 80 L220 30 L460 90 L600 40", "M80 80 L220 80 L460 80 L600 80"]);
   return <div ref={ref} className={`chapter-bridge bridge-${kind}`} aria-hidden="true">
-    <motion.svg viewBox="0 0 680 120" fill="none" style={{ rotate: reduced ? 0 : angle, y: reduced ? 0 : plane }}>
-      <path d="M0 30H680 M0 60H680 M0 90H680 M50 0V120 M122 0V120 M194 0V120 M266 0V120 M338 0V120 M410 0V120 M482 0V120 M554 0V120 M626 0V120" className="bridge-grid" />
-      <motion.path d={kind === "land" ? "M0 60H194L266 30H410L482 90H680" : "M0 90H194L266 30H410L482 60H680"} pathLength={reduced ? 1 : draw} className="bridge-line" />
-    </motion.svg>
+    <svg viewBox="0 0 680 120" fill="none">
+      <motion.path d={reduced ? "M80 80 H600" : outline} pathLength={reduced ? 1 : draw} className="bridge-line" />
+    </svg>
   </div>;
 }
 
-function ChapterHeading({ children }: { children: ReactNode }) {
+function ChapterHeading({ children, frame }: { children: ReactNode; frame: string }) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 95%", "start 54%"] });
-  const y = useTransform(scrollYProgress, [0, 1], [18, 0]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [.72, 1]);
-  return <motion.header ref={ref} className="visual-chapter-heading" style={reduced ? undefined : { y, opacity }}>
-    {children}
-  </motion.header>;
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1.16, 1.07]);
+  const reveal = useTransform(scrollYProgress, [0, .45], ["inset(7% 6% 7% 16% round 26px)", "inset(0% 0% 0% 0% round 0px)"]);
+  return <header ref={ref} className="visual-chapter-heading">
+    <motion.div className="chapter-cover" style={reduced ? undefined : { clipPath: reveal }}>
+      <motion.img
+        src={`/experience/${frame}-768.webp`}
+        srcSet={`/experience/${frame}-768.webp 768w, /experience/${frame}-1664.webp 1664w`}
+        sizes="100vw"
+        alt="" loading="lazy" decoding="async"
+        style={reduced ? undefined : { y, scale }}
+      />
+    </motion.div>
+    {reduced ? <div className="chapter-opening">{children}</div> :
+      <BlurFade className="chapter-opening" inView direction="up" offset={14} blur="3px" duration={.48}>{children}</BlurFade>}
+  </header>;
 }
 
 function Detail({ id, children }: { id: string; children: ReactNode }) {
@@ -291,21 +316,21 @@ function Metrics({ items }: { items: [string,string][] }) {
 export default function ExperienceStories() {
   const [nomination, setNomination] = useState(false);
   return <section id="experience" className="experience-section visual-experience">
-    <div className="experience-preface section-pad"><p>Some problems live beyond a screen.</p><h2>The work between<br />the <span>workstreams.</span></h2><span>Three ways I turn complexity into action.</span></div>
+    <div className="experience-preface section-pad"><p>Experience</p><h2>From the field<br /><span>to the decision.</span></h2><span>Plant operations, land verification and political research.</span></div>
     <article className="visual-chapter ethanol-chapter" id="ethanol">
-      <ChapterHeading><div><span className="experience-company">Vivek Bio Products</span><h3>Keep the work<br /><em>moving together.</em></h3></div><div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Jul 2025</span><p>I coordinated civil, mechanical and clearance workstreams for an ethanol facility.</p></div></ChapterHeading>
+      <ChapterHeading frame="ethanol-foundations"><div><span className="experience-company">Vivek Bio Products</span><h3>Building an<br /><em>ethanol plant.</em></h3></div><div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Jul 2025</span><p>I coordinated 20+ vendors across the build of a ₹152 crore ethanol facility, with 95%+ schedule adherence.</p></div></ChapterHeading>
       <Sequence kind="ethanol" render={(beat, phase, still) => <PlantGraphic beat={beat} phase={phase} still={still} />} />
       <Detail id="ethanol-deliverable"><Metrics items={[["₹152 Cr","ethanol facility"],["20+","vendors coordinated"],["95%+","schedule adherence"]]} /><div className="detail-columns"><div><h4>Project coordination</h4><p>I worked across site readiness, installation sequencing, vendor coordination and clearance requirements, keeping dependencies and handoffs visible.</p></div><div><h4>Commissioning readiness</h4><p>My résumé reports a 20% improvement in commissioning readiness, a 30% reduction in bottlenecks and a 25% productivity improvement. The animation explains the kind of coordination involved; it does not simulate those results.</p></div></div></Detail>
     </article>
     <ChapterBridge kind="land" />
     <article className="visual-chapter landsafe-chapter" id="landsafe">
-      <ChapterHeading><div><img className="landsafe-wordmark" src="/brand/landsafe-logo.webp" alt="LandSafe" width="336" height="192" /><h3>Many checks.<br /><em>One clearer picture.</em></h3></div><div className="experience-role"><strong>Director of Operations &amp; Co-Founder</strong><span>Aug 2025–present</span><p>I connected field, GIS and legal workstreams to deliver structured property reviews.</p></div></ChapterHeading>
+      <ChapterHeading frame="landsafe-survey"><div><img className="landsafe-wordmark" src="/brand/landsafe-logo.webp" alt="LandSafe" width="336" height="192" /><h3>Where two boundaries<br /><em>disagree.</em></h3></div><div className="experience-role"><strong>Director of Operations &amp; Co-Founder</strong><span>Aug 2025–present</span><p>I brought field surveys, GIS and legal reviews together, cutting verification turnaround by 40%.</p></div></ChapterHeading>
       <Sequence kind="land" render={beat=><LandGraphic beat={beat}/>} />
       <Detail id="landsafe-deliverable"><Metrics items={[["40%","shorter verification turnaround"],["₹4 lakh","early-stage revenue"],["20+","properties verified"]]} /><div className="detail-columns"><div><h4>Connect the verification work</h4><p>I created a 30+ parameter property-risk framework, designed a property health report drawing on 74 years of legal precedents, and grew legal and surveying partnerships across Telangana.</p><p>{samples.land.method}</p></div><div><h4>A report with next actions</h4><p>{samples.land.deliverable}</p><p>{samples.land.note}</p></div></div><div className="service-path"><span>Enquiry</span><ArrowRight/><span>Scope</span><ArrowRight/><span>Coordinate specialists</span><ArrowRight/><span>Deliver report</span></div><p>I also led customer acquisition, sales and service delivery. Specialist legal and field checks remained distinct responsibilities.</p></Detail>
     </article>
     <ChapterBridge kind="research" />
     <article className="visual-chapter political-chapter" id="political-analysis">
-      <ChapterHeading><div><span className="experience-company">Rajneethi Strategies (RASTRA)</span><h3>From the field<br /><em>to the briefing.</em></h3></div><div className="experience-role"><strong>Political Analyst</strong><span>Jun 2023 – Jul 2024</span><p>I synthesized constituency research for leadership and prepared a separate nomination portfolio.</p></div></ChapterHeading>
+      <ChapterHeading frame="rastra-sources"><div><span className="experience-company">Rajneethi Strategies (RASTRA)</span><h3>From field notes<br /><em>to a briefing.</em></h3></div><div className="experience-role"><strong>Political Analyst</strong><span>Jun 2023 – Jul 2024</span><p>I turned research from 15 constituencies into briefing notes for ministers and members of the Legislative Council.</p></div></ChapterHeading>
       <Sequence kind="research" overrideBeats={nomination ? nominationBeats : undefined} filter={<div className="research-picker" aria-label="Choose a political work sample"><button aria-pressed={!nomination} onClick={()=>setNomination(false)}>Research &amp; briefing</button><button aria-pressed={nomination} onClick={()=>setNomination(true)}>Nomination portfolio</button></div>} render={beat=><ResearchGraphic beat={beat} nomination={nomination}/>} />
       <Detail id="political-deliverable"><div className="detail-columns"><div><h4>Research, prioritize, brief</h4><p>I synthesized intelligence from 15 constituencies during the Telangana Assembly Elections 2023. My work included booth-level analysis, community partnerships, policy research and executive briefing notes for ministers and MLCs.</p><p>Briefing notes supported debate preparation, media messaging and campaign narratives. No electoral outcome is attributed to this work.</p></div><div><h4>Preparing a nomination portfolio</h4><p>I prepared the MLC portfolio sent to the Legislative Council for formal nomination and approval proceedings. I organized profile material, life-event documentation and supporting records into a structured submission.</p><p>My contribution was preparing the document. The subject’s achievements belong to the subject. The animation does not claim nomination approval.</p></div></div><p>Recreated process summaries. Names, personal histories, original pages, voter data and internal campaign material remain private.</p><a className="map-credit" href="/brand/experience-credits.txt" target="_blank" rel="noreferrer">Map: Arjunaraoc / Wikimedia Commons, adapted under CC BY-SA 4.0. Asset credits <ArrowRight size={14}/></a></Detail>
     </article>

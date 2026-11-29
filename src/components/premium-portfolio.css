@@ -226,6 +226,96 @@ body {
     0 0 0 75px #ffdda307,
     0 0 0 150px #ffdda305;
 }
+.hero-sculpture {
+  position: absolute;
+  z-index: 1;
+  width: clamp(360px, 47vw, 700px);
+  aspect-ratio: 1;
+  right: clamp(1rem, 8vw, 8rem);
+  top: 8%;
+  pointer-events: none;
+  perspective: 1100px;
+  filter: drop-shadow(0 28px 46px #3c180b35);
+}
+.sculpture-core {
+  position: absolute;
+  width: 54%;
+  aspect-ratio: 1;
+  left: 23%;
+  top: 23%;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 29% 22%, #fff4d6 0 2%, transparent 21%),
+    radial-gradient(ellipse at 32% 25%, #f4cd91 0 4%, transparent 31%),
+    radial-gradient(ellipse at 72% 78%, #75401f 0 2%, transparent 45%),
+    conic-gradient(from 205deg at 42% 45%, #8b4c25, #e3a458 15%, #f0cb90 25%, #9c562b 40%, #582711 59%, #d3883f 78%, #8b4c25);
+  box-shadow:
+    inset -24px -28px 45px #3c1b1280,
+    inset 11px 12px 24px #fff4d650,
+    0 0 90px #f2bc6c3d;
+  transform: rotateX(11deg) rotateY(-18deg);
+}
+.sculpture-core::before,
+.sculpture-core::after {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border-radius: 48% 52% 60% 40%;
+  border: 1px solid #ffe4ad66;
+  transform: rotate(28deg) scaleX(.76);
+  box-shadow: 0 0 35px #f7c8783b;
+}
+.sculpture-core::after {
+  inset: 18%;
+  transform: rotate(-38deg) scaleX(.82);
+  border-color: #5f321b70;
+}
+.sculpture-highlight {
+  position: absolute;
+  inset: 8% 51% 51% 8%;
+  border-radius: 50%;
+  background: #fff2ce80;
+  filter: blur(27px);
+}
+.sculpture-orbit {
+  position: absolute;
+  left: 6%;
+  top: 25%;
+  width: 88%;
+  height: 50%;
+  border: 1px solid #ffe7bf76;
+  border-radius: 50%;
+  transform: rotate(-27deg);
+  box-shadow: 0 0 18px #ffd99b24;
+}
+.sculpture-orbit-two {
+  left: 13%;
+  top: 14%;
+  width: 74%;
+  height: 72%;
+  transform: rotate(58deg) scaleX(.48);
+  border-color: #f4c78d65;
+}
+.sculpture-orbit-three {
+  left: 0;
+  top: 32%;
+  width: 100%;
+  height: 36%;
+  transform: rotate(19deg);
+  border-color: #5f381f91;
+}
+.sculpture-bead {
+  position: absolute;
+  width: 13px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe7b7;
+  box-shadow: 0 0 20px 6px #ffd78c70;
+}
+.sculpture-bead-one { left: 11%; top: 39%; }
+.sculpture-bead-two { right: 12%; top: 26%; width: 8px; }
+.sculpture-bead-three { right: 22%; bottom: 14%; width: 6px; }
 .hero-copy {
   position: relative;
   z-index: 4;
@@ -1491,6 +1581,12 @@ body {
   }
   .premium-hero {
     min-height: 740px;
+  }
+  .hero-sculpture {
+    width: min(80vw, 470px);
+    right: -12%;
+    top: 38%;
+    opacity: .92;
   }
   .premium-hero h1 {
     font-size: clamp(43px, 6.3vw, 55px);

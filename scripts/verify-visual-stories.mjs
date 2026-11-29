@@ -7,7 +7,7 @@ const url = process.env.PORTFOLIO_URL || "http://127.0.0.1:4174/";
 const configs = [
   { name: "desktop", width: 1440, height: 960 },
   { name: "tablet", width: 820, height: 1024 },
-  { name: "phone", width: 390, height: 844 },
+  { name: "phone", width: 390, height: 844, manual: true },
   { name: "compact", width: 360, height: 640, manual: true },
   { name: "reduced", width: 1440, height: 960, manual: true, reducedMotion: "reduce" },
   { name: "fallback", width: 1440, height: 960, fallback: true },
@@ -64,6 +64,23 @@ try {
       };
       const style = selector => sequence.locator(selector).evaluate(el => getComputedStyle(el).transform);
       const stage = sequence.locator(".sequence-sticky");
+      await sequence.scrollIntoViewIfNeeded();
+      if (kind === "land") {
+        await buttons.first().click();
+        const overlay = sequence.getByRole("button", {name: "Overlay", exact: true});
+        await overlay.click();
+        assert.equal(await overlay.getAttribute("aria-pressed"), "true");
+      }
+      await buttons.last().click();
+      await page.waitForFunction(({ kind, count }) => document.querySelector(`[data-story="${kind}"]`).dataset.beat === String(count - 1), {kind,count});
+      if (kind === "land" || kind === "research") {
+        const result = kind === "land" ? ".lc-report" : ".rastra-implication";
+        await page.waitForFunction(selector => Number(getComputedStyle(document.querySelector(selector)).opacity) > .99, result);
+      }
+      if (name === "desktop" || name === "phone") {
+        await stage.screenshot({path: `${out}/${name}-${kind}-career.png`});
+      }
+      await sequence.getByRole("button", { name: "Illustrations", exact: true }).click();
       const film = sequence.locator(".experience-film");
       await film.scrollIntoViewIfNeeded();
       await page.waitForFunction(({ kind, expected }) => {
@@ -115,7 +132,7 @@ try {
         const box = el.getBoundingClientRect();
         return Math.abs(box.width / box.height - 1.52) < .01 && getComputedStyle(el).overflow === "hidden";
       }), "All shots share the corner-free crop");
-      await sequence.getByRole("button", { name: "View workflow diagram" }).click();
+      await sequence.getByRole("button", { name: kind === "ethanol" ? "Career story" : "Workflow diagram" }).click();
       await sequence.locator(".story-motion").waitFor();
       let plant;
       if (!manual && kind === "ethanol") {
@@ -198,7 +215,7 @@ try {
       }
       await page.setViewportSize({ width: 390, height: 844 });
       await page.waitForTimeout(200);
-      assert.equal(await page.locator(".sequence-still").count(), 0);
+      assert.equal(await page.locator(".sequence-still").count(), 3);
       await page.setViewportSize({ width: 360, height: 640 });
       await page.waitForTimeout(200);
       assert.equal(await page.locator(".sequence-still").count(), 3);

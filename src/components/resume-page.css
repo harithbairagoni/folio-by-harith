@@ -48,11 +48,11 @@ button:active,
 .resume-experience > main {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
   column-gap: 36px;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 48px;
+  padding: 0 48px 64px;
   align-items: start;
 }
 .resume-skip {
@@ -176,6 +176,27 @@ button:active,
   width: 100%;
   height: 100%;
 }
+.printer-replay {
+  position: absolute;
+  bottom: 48%;
+  right: 20%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #93835e;
+  border-radius: 6px;
+  background: #344830;
+  box-shadow: 0 3px 0 #776444;
+  color: #fff9ed;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: auto;
+}
+.printer-replay:hover { background: #465d3f; }
+.printer-replay:active { box-shadow: 0 1px 0 #776444; }
 .printer-screen {
   position: absolute;
   left: 70.5%;
@@ -288,10 +309,6 @@ button:active,
     0 3px 0 #21392d,
     0 7px 13px #36534518;
 }
-.resume-action.secondary {
-  background: #d8dbc5;
-  color: #46513b;
-}
 .resume-action.paper {
   background: #fff9ed;
 }
@@ -325,56 +342,6 @@ button:active,
   font-size: 11px;
   padding: 8px 0;
   min-height: 36px;
-}
-.resume-contents {
-  grid-column: 1 / -1;
-  width: 100%;
-  max-width: 1000px;
-  margin: 65px auto 0;
-  padding: 55px 30px 65px;
-  border-top: 1px solid #b89b743f;
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 75px;
-}
-.resume-contents > div > span {
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  color: #816242;
-}
-.resume-contents h2 {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  word-spacing: 0.04em;
-  margin: 18px 0;
-}
-.resume-contents p {
-  font-size: 12px;
-  line-height: 1.7;
-  color: #7b6249;
-}
-.resume-contents nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 25px;
-  align-content: start;
-}
-.resume-contents nav button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 13px 0;
-  border: 0;
-  border-bottom: 1px solid #b99f7a4d;
-  min-height: 46px;
-  text-align: left;
-  font-size: 12px;
-  background: none;
-  color: #5c4a36;
 }
 .resume-footer {
   display: flex;
@@ -614,19 +581,13 @@ button:active,
   .paper-action button:hover {
     background: #fffef9;
   }
-  .resume-action.secondary:hover {
-    background: #e6e9d6;
-  }
-  .resume-contents nav button:hover {
-    color: #954e22;
-  }
   .reader-tools button:hover,
   .reader-tools a:hover {
     background: #e9dfcc;
   }
 }
 @media (min-width: 701px) and (max-width: 1050px) {
-  .resume-experience > main { column-gap: 24px; padding: 0 30px; }
+  .resume-experience > main { column-gap: 24px; padding: 0 30px 64px; }
   .resume-introduction { padding-top: 65px; }
   .resume-introduction h1 { font-size: clamp(44px, 6vw, 65px); }
   .resume-action { padding: 12px 15px; font-size: 11px; }
@@ -634,7 +595,7 @@ button:active,
 }
 @media (max-width: 700px) {
   .resume-experience { margin: 8px; border-radius: 20px; }
-  .resume-experience > main { display: flex; flex-direction: column; padding: 0 20px; }
+  .resume-experience > main { display: flex; flex-direction: column; padding: 0 20px 24px; }
   .resume-navigation {
     width: calc(100% - 30px);
     height: 57px;
@@ -690,7 +651,7 @@ button:active,
     order: 1;
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.25fr;
     gap: 10px;
     margin: 28px 0 0;
   }
@@ -699,9 +660,6 @@ button:active,
     min-height: 48px;
     padding: 12px 13px;
     gap: 9px;
-  }
-  .resume-action.primary {
-    grid-column: 1/-1;
   }
   .resume-state {
     order: 2;
@@ -716,26 +674,6 @@ button:active,
   }
   .resume-formats button {
     font-size: 10px;
-  }
-  .resume-contents {
-    order: 5;
-    margin-top: 55px;
-    padding: 35px 0 45px;
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .resume-contents h2 {
-    font-size: 29px;
-    margin: 15px 0;
-  }
-  .resume-contents h2 br {
-    display: none;
-  }
-  .resume-contents nav {
-    gap: 0 20px;
-  }
-  .resume-contents nav button {
-    font-size: 11px;
   }
   .resume-footer {
     padding: 25px 24px 30px;

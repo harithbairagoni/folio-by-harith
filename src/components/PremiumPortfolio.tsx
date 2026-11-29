@@ -52,9 +52,13 @@ function Hero() {
     target: ref,
     offset: ["start start", "end start"],
   });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 110]);
-  const lightY = useTransform(scrollYProgress, [0, 1], [0, -55]);
-  const noteY = useTransform(scrollYProgress, [0, 1], [0, -65]);
+  const progress = useSpring(scrollYProgress, { stiffness: 230, damping: 32, mass: 0.45 });
+  const orbitTurn = useTransform(progress, [0, 0.8, 1], [0, 52, 56]);
+  const orbitZoom = useTransform(progress, [0, 1], [1, 1.16]);
+  const copyY = useTransform(progress, [0, 1], [0, -28]);
+  const portraitY = useTransform(progress, [0, 1], [0, 110]);
+  const lightY = useTransform(progress, [0, 1], [0, -55]);
+  const noteY = useTransform(progress, [0, 1], [0, -65]);
   return (
     <section
       ref={ref}
@@ -77,8 +81,23 @@ function Hero() {
         className="hero-orbit"
         style={reduced ? {} : { y: lightY, x: rearX }}
       />
+      <motion.div
+        aria-hidden="true"
+        className="hero-sculpture"
+        style={reduced ? {} : { x: rearX, y: lightY, rotate: orbitTurn, scale: orbitZoom }}
+      >
+        <div className="sculpture-orbit sculpture-orbit-one" />
+        <div className="sculpture-orbit sculpture-orbit-two" />
+        <div className="sculpture-orbit sculpture-orbit-three" />
+        <div className="sculpture-core">
+          <span className="sculpture-highlight" />
+        </div>
+        <span className="sculpture-bead sculpture-bead-one" />
+        <span className="sculpture-bead sculpture-bead-two" />
+        <span className="sculpture-bead sculpture-bead-three" />
+      </motion.div>
       <div className="hero-grain" aria-hidden="true" />
-      <div className="hero-copy">
+      <motion.div className="hero-copy" style={reduced ? {} : { y: copyY }}>
         <p className="hero-intro">
           <span /> Harith Bairagoni
         </p>
@@ -102,7 +121,7 @@ function Hero() {
           </a>
         </div>
         <p className="original-hook">Strategy, products &amp; execution.</p>
-      </div>
+      </motion.div>
       <motion.div
         className="hero-portrait"
         style={reduced ? {} : { y: portraitY, x: subjectX }}
@@ -696,10 +715,10 @@ export default function PremiumPortfolio() {
           ))}
         </nav>
         <a
-          href="/resume.html"
+          href="/resume.html" target="_self"
           className="resume-link"
         >
-          Résumé <ArrowUpRight size={13} />
+          Résumé <ArrowRight size={13} />
         </a>
         <a href={`mailto:${portfolio.contact.email}`} className="nav-contact">
           Email Harith <ArrowUpRight size={15} />
@@ -736,8 +755,8 @@ export default function PremiumPortfolio() {
                 <ArrowUpRight size={24} />
               </a>
             ))}
-            <a href="/resume.html">
-              Résumé <ArrowUpRight size={22} />
+            <a href="/resume.html" target="_self">
+              Résumé <ArrowRight size={22} />
             </a>
             <a href={`mailto:${portfolio.contact.email}`}>
               Email Harith <Mail size={22} />

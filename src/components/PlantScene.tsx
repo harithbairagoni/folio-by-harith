@@ -327,7 +327,18 @@ export default function PlantScene({ phase }: { phase: MotionValue<number> }) {
     let compactCamera = false;
     const groups = [civil, mechanical, clearances];
     const lifts = [0.24, 1.12, 1.18];
-    const initialLifts = [0.05, 0.45, 0.67];
+    // The guide registers a foreground vessel to its own fixed installation pad.
+    const guideMaterial = new THREE.MeshBasicMaterial({
+      color: 0xf0ae45, transparent: true, toneMapped: false, depthWrite: false,
+    });
+    const guide = new THREE.Group();
+    root.add(guide);
+    const padOutline = pipe([
+      [-0.16, 0.43, 0.39], [1.16, 0.43, 0.39], [1.16, 0.43, 1.71],
+      [-0.16, 0.43, 1.71], [-0.16, 0.43, 0.39],
+    ], guideMaterial, guide, 0.029);
+    const registration = cylinder(0.032, 1, guideMaterial, guide, 0.85, 0, 1.30);
+    registration.castShadow = padOutline.castShadow = false;
     const focus = new THREE.Vector3();
     const color = new THREE.Color();
     clearances.position.z = 3.3;
@@ -336,12 +347,13 @@ export default function PlantScene({ phase }: { phase: MotionValue<number> }) {
       frame = 0;
       if (!visible || document.hidden) return;
       const position = phase.get();
-      const overview = 1 - THREE.MathUtils.smoothstep(position, 0, 0.75);
+      const handoff = THREE.MathUtils.smoothstep(position, 0.55, 1.7)
+        * (1 - THREE.MathUtils.smoothstep(position, 2.25, 2.95));
       let emphasis = 0;
       groups.forEach((group, i) => {
         const weight = 1 - THREE.MathUtils.smoothstep(Math.abs(position - (i + 1)), 0, 0.86);
         emphasis += weight;
-        group.position.y = overview * initialLifts[i] + weight * lifts[i];
+        group.position.y = weight * lifts[i];
       });
       mats.forEach((materials, i) => {
         const weight = 1 - THREE.MathUtils.smoothstep(Math.abs(position - (i + 1)), 0, 0.86);
@@ -350,10 +362,17 @@ export default function PlantScene({ phase }: { phase: MotionValue<number> }) {
           material.color.copy(color);
         }
       });
+      const padHeight = 0.43 + civil.position.y;
+      const connectionHeight = Math.max(0, mechanical.position.y + 0.535 - padHeight);
+      guide.visible = handoff > 0.005;
+      guideMaterial.opacity = handoff;
+      padOutline.position.y = civil.position.y;
+      registration.scale.y = connectionHeight;
+      registration.position.y = padHeight + connectionHeight / 2;
       root.rotation.y = -0.24 + 0.10 * THREE.MathUtils.smoothstep(position, 0, 4);
-      const framing = (compactCamera ? 1.14 : 1) * (1.03 - 0.08 * emphasis);
+      const framing = (compactCamera ? 1.14 : 1) * (1.03 - 0.06 * emphasis - 0.15 * handoff);
       camera.position.set(12, 10, 14).multiplyScalar(framing);
-      camera.lookAt(focus.set(0, 1.05 + groups[1].position.y * 0.24, 0));
+      camera.lookAt(focus.set(0.5 * handoff, 1.05 + mechanical.position.y * 0.3, handoff));
       renderer.render(scene, camera);
       container.dataset.drawCalls = String(renderer.info.render.calls);
       container.dataset.ready = "true";
@@ -394,6 +413,7 @@ export default function PlantScene({ phase }: { phase: MotionValue<number> }) {
       geo.forEach((g) => g.dispose());
       mats.flat().forEach((m) => m.dispose());
       (ground.material as THREE.Material).dispose();
+      guideMaterial.dispose();
       environment.dispose();
       pmrem.dispose();
       renderer.dispose();

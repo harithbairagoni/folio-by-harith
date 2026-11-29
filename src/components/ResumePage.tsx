@@ -274,15 +274,9 @@ export default function ResumePage() {
       document.body.style.overflow = before;
     };
   }, [readerOpen]);
-  const openReader = (section?: string) => {
+  const openReader = () => {
     dialog.current?.showModal();
     setReaderOpen(true);
-    if (section)
-      requestAnimationFrame(() =>
-        dialog.current
-          ?.querySelector(`#cv-${slug(section)}`)
-          ?.scrollIntoView({ block: "start" }),
-      );
   };
   return (
     <div className="resume-experience">
@@ -323,6 +317,16 @@ export default function ResumePage() {
           <div className="scene-light" aria-hidden="true" />
           <div className="printer-view">
             <PrinterBody />
+            {!reduced && (
+              <button
+                type="button"
+                className="printer-replay"
+                onClick={printSheet}
+                aria-label="Replay the printing animation"
+              >
+                <RotateCcw size={14} aria-hidden="true" /> Replay
+              </button>
+            )}
             <div className="printer-screen" aria-hidden="true">
               <span>{printing ? "PRINTING" : "READY"}</span>
               <motion.span>{percent}</motion.span>
@@ -352,14 +356,6 @@ export default function ResumePage() {
           className="resume-actions"
           aria-label="Résumé actions"
         >
-          <button
-            className="resume-action secondary"
-            onClick={printSheet}
-            aria-label="Replay the printing animation"
-          >
-            <RotateCcw size={17} />
-            {printing ? "Printing the page…" : "Replay scene"}
-          </button>
           <button className="resume-action paper" onClick={() => openReader()}>
             <BookOpen size={18} /> Read résumé
           </button>
@@ -381,31 +377,6 @@ export default function ResumePage() {
             Print résumé <Printer size={14} />
           </button>
         </div>
-        <section className="resume-contents">
-          <div>
-            <span>INSIDE THE PAGE</span>
-            <h2>
-              A few chapters <br />
-              of figuring it out.
-            </h2>
-            <p>
-              Harith Bairagoni · Founder’s Office
-              <br />
-              Explore the experience behind the portfolio.
-            </p>
-          </div>
-          <nav aria-label="Résumé sections">
-            {sections.map((section) => (
-              <button
-                key={section.title}
-                onClick={() => openReader(section.title)}
-              >
-                {section.title}
-                <ArrowUpRight size={15} />
-              </button>
-            ))}
-          </nav>
-        </section>
       </main>
       <footer className="resume-footer">
         <a href={`mailto:${resume.email}`}>

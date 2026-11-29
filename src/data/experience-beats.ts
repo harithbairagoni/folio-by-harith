@@ -7,13 +7,13 @@ export const beats: Record<Kind, Beat[]> = {
     { title: "Civil works", action: "Prepare the site for installation.", summary: "I tracked foundation and site readiness so equipment teams could see what needed to be ready before installation." },
     { title: "Mechanical", action: "Sequence equipment and handoffs.", summary: "I coordinated vendors and site teams around equipment delivery, installation and interfaces." },
     { title: "Clearances", action: "Track what still needed review.", summary: "I kept documentation, clearance requirements and follow-up visible alongside the work they affected." },
-    { title: "Integration", action: "Bring readiness into view.", summary: "I tracked progress and open dependencies across the three workstreams to support commissioning readiness." },
+    { title: "Integration", action: "20+ vendors. One schedule.", summary: "I tracked dependencies across site teams and vendors. The project recorded 95%+ schedule adherence." },
   ],
   land: [
     { title: "Records", action: "Trace the ownership record.", summary: "I organized ownership, revenue and encumbrance records so missing evidence could be followed up." },
     { title: "Field & GIS", action: "Compare records with the site.", summary: "Field surveys and GIS observations gave the team a second view of boundaries, access and usable land." },
     { title: "Specialists", action: "Connect the verification work.", summary: "I coordinated documentary, field, GIS and legal work so specialists could review their findings together." },
-    { title: "Report", action: "Make the next action clear.", summary: "I brought the findings, supporting evidence and outstanding questions into a structured property report." },
+    { title: "Report", action: "40% shorter turnaround.", summary: "I brought the findings and open questions into one property report. Connecting the reviews cut verification turnaround by 40%." },
   ],
   research: [
     { title: "Scope", action: "Start with the constituency.", summary: "I researched 15 constituencies during the 2023 Telangana Assembly elections." },
