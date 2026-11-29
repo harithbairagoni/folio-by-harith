@@ -389,16 +389,26 @@ function SelectedWork() {
       <div className="work-introduction">
         <p className="section-kicker">SELECTED WORK</p>
         <h2>
-          A useful idea
+          Building a business.
           <br />
-          deserves to be <span>built.</span>
+          Improving <span>how work gets done.</span>
         </h2>
-        <p>
-          Two products. Different problems.
-          <br />
-          The same instinct to make the next step simpler.
-        </p>
         <a className="underlined-link" href="#experience">See my experience in motion <ArrowDownRight size={17} /></a>
+      </div>
+      <div className="operating-projects">
+        <article>
+          <p className="section-kicker">LANDSAFE · CO-FOUNDER</p>
+          <h3>From the first enquiry to a property report</h3>
+          <p>I led customer acquisition, sales and delivery for our property verification service. Bringing surveyors and legal reviewers into one process cut turnaround by 40%.</p>
+          <strong>₹4 lakh <small>in early revenue</small></strong>
+          <a className="underlined-link" href="#landsafe">Explore the verification process <ArrowRight size={17} /></a>
+        </article>
+        <article>
+          <p className="section-kicker">MANUFACTURING · PROJECT INTERN</p>
+          <h3>More components from each cutting tool</h3>
+          <p>I used Taguchi analysis to choose machining parameters, then ran validation trials. Output rose from 20 components per tool cycle to 25.</p>
+          <strong>30% <small>longer cutting-tool life</small></strong>
+        </article>
       </div>
       <article className="project-spread tidy-spread" data-sc-act="flow">
         <div className="project-copy">

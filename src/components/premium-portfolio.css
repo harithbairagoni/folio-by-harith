@@ -2458,3 +2458,16 @@ body {
     color: #444b38;
   }
 }
+
+.operating-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 6vw, 6rem);
+  margin-bottom: var(--section);
+}
+.operating-projects article { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.operating-projects h3 { font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.13; }
+.operating-projects h3 + p { margin-top: 1rem; line-height: 1.65; max-width: 45ch; }
+.operating-projects strong { display: block; font-size: 2rem; margin-block: 1.4rem; color: var(--green); }
+.operating-projects small { font-size: 1rem; font-weight: 500; }
+@media (max-width: 700px) { .operating-projects { grid-template-columns: 1fr; } }
