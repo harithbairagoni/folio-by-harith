@@ -31,3 +31,24 @@
 @media (orientation: portrait) {
   .portfolio-opening video { object-fit: contain; }
 }
+.portfolio-opening { transition: opacity .35s ease-out, background-color .45s ease; }
+.portfolio-opening[data-finale=true] { background-color: #975a2f; }
+.opening-caption {
+  position: absolute;
+  bottom: max(6%, env(safe-area-inset-bottom));
+  left: 5%;
+  padding: .75rem 1.2rem;
+  border-left: 3px solid #b66c32;
+  background: #fff8ebed;
+  color: #472b18;
+  animation: opening-caption-in .35s cubic-bezier(.2,.8,.2,1) both;
+}
+.opening-caption span, .opening-caption strong { display: block; }
+.opening-caption span { font-size: .8rem; letter-spacing: .04em; }
+.opening-caption strong { font-size: clamp(1.4rem, 2.6vw, 2.5rem); letter-spacing: -.035em; }
+.portfolio-opening button:active { transform: scale(.97); }
+@keyframes opening-caption-in { from { opacity: 0; transform: translateY(5px); } }
+@media (orientation: portrait) {
+  .opening-caption { bottom: auto; top: calc(50% + 28.125vw + 1rem); }
+}
+@media (prefers-reduced-transparency: reduce) { .opening-caption { background: #fff8eb; } }
