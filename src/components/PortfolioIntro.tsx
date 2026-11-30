@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import "./portfolio-intro.css";
-
-const seenKey = "portfolio-opening-reference-seen";
 
 const chapters = [
   { start: 0, title: "RASTRA", description: "Political research" },
@@ -10,76 +9,65 @@ const chapters = [
   { start: 6.8, title: "Harith Bairagoni", description: "Portfolio" },
 ];
 
-function shouldPlay() {
-  try {
-    return location.pathname === "/" && !location.hash && window.scrollY < 4 &&
-      !matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      !sessionStorage.getItem(seenKey);
-  } catch {
-    return false;
-  }
-}
-
 export default function PortfolioIntro() {
-  const [eligible, setEligible] = useState(shouldPlay);
+  const section = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const reduced = useReducedMotion();
+  const [failed, setFailed] = useState(false);
   const [chapter, setChapter] = useState(0);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const modal = dialog.current;
-    const film = video.current;
-    if (!eligible || !modal || !film) return;
+    const track = section.current;
+    const surface = canvas.current;
+    if (!track || !surface || reduced || failed) return;
     let disposed = false;
-    const finish = () => {
+    let frame = 0;
+    let paint: ((time: number) => void) | null = null;
+    let previous = -1;
+
+    function draw() {
+      frame = 0;
+      if (!paint) return;
+      const bounds = track!.getBoundingClientRect();
+      const distance = bounds.height - track!.firstElementChild!.clientHeight;
+      const progress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, distance)));
+      if (progress === previous) return;
+      previous = progress;
+      const time = progress * 10;
+      paint(time);
+      setChapter(chapters.filter(item => time >= item.start).length - 1);
+      track!.style.setProperty("--intro-progress", String(progress));
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    import("./intro-artwork.js").then(({ createIntroRenderer }) => {
       if (disposed) return;
-      modal.close();
-      setEligible(false);
-    };
-    const start = () => {
-      if (!shouldPlay()) return finish();
-      try {
-        sessionStorage.setItem(seenKey, "1");
-        modal.showModal();
-      } catch {
-        finish();
-      }
-      window.clearTimeout(deadline);
-    };
-    const deadline = window.setTimeout(finish, 1200);
-    const watchdog = window.setTimeout(finish, 14000);
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    preference.addEventListener("change", finish);
-    window.addEventListener("hashchange", finish);
-    film.addEventListener("playing", start, { once: true });
-    film.play().catch(finish);
+      paint = createIntroRenderer(surface);
+      if (!paint) return setFailed(true);
+      draw();
+    }).catch(() => { if (!disposed) setFailed(true); });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
       disposed = true;
-      window.clearTimeout(deadline);
-      window.clearTimeout(watchdog);
-      preference.removeEventListener("change", finish);
-      window.removeEventListener("hashchange", finish);
-      film.removeEventListener("playing", start);
-      film.pause();
-      modal.close();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
-  }, [eligible]);
+  }, [reduced, failed]);
 
-  if (!eligible) return null;
-  return <dialog className="portfolio-opening" data-finale={chapter === 3} ref={dialog} aria-label="Portfolio opening film"
-    onCancel={() => setEligible(false)}>
-    <video ref={video} muted playsInline preload="auto" aria-hidden="true"
-      src="/intro/portfolio-opening.mp4?v=2" onEnded={() => setEligible(false)}
-      onError={() => setEligible(false)}
-      onTimeUpdate={event => {
-        const film = event.currentTarget;
-        setChapter(chapters.filter(item => film.currentTime >= item.start).length - 1);
-        if (film.duration - film.currentTime < .48) dialog.current?.classList.add("opening-exit");
-      }} />
-    <div className="opening-caption" key={chapter}>
-      <span>{chapters[chapter].description}</span>
-      <strong>{chapters[chapter].title}</strong>
+  if (reduced || failed) return null;
+  return <section className="intro-track" aria-label="Career introduction" ref={section}>
+    <div className="intro-stage" data-finale={chapter === 3}>
+      <canvas ref={canvas} width="1280" height="720" aria-hidden="true" />
+      <a className="intro-skip" href="#top">Skip to portfolio →</a>
+      <div className="intro-caption">
+        <small>{chapters[chapter].description}</small>
+        <strong>{chapters[chapter].title}</strong>
+      </div>
+      <span className="intro-scroll" aria-hidden="true">Scroll ↓</span>
+      <div className="intro-meter" aria-hidden="true" />
     </div>
-    <button type="button" onClick={() => setEligible(false)}>Skip intro →</button>
-  </dialog>;
+  </section>;
 }
