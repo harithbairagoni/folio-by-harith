@@ -2,11 +2,8 @@
 .intro-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #ead9b7; color: #442c19; transition: background-color .3s; }
 .intro-stage canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
 .intro-stage[data-finale=true] { background: #815020; }
-.intro-skip, .intro-caption, .intro-scroll { position: absolute; color: #442c19; background: #fff8ebf5; }
+.intro-skip, .intro-scroll { position: absolute; color: #442c19; background: #fff8ebf5; }
 .intro-skip { right: 4%; top: max(1rem, env(safe-area-inset-top)); border-radius: 2rem; padding: .75rem 1rem; text-decoration: none; }
-.intro-caption { bottom: 6%; left: 5%; border-left: 3px solid #ad692e; padding: .65rem 1.15rem; }
-.intro-caption strong, .intro-caption small { display: block; }
-.intro-caption strong { font-size: clamp(1.45rem, 2.6vw, 2.6rem); letter-spacing: -.035em; }
 .intro-scroll { bottom: 6%; right: 4%; border-radius: 2rem; padding: .45rem .85rem; font-size: .8rem; }
 .intro-meter { position: absolute; inset: auto 0 0; height: 3px; background: #c18038; transform: scaleX(var(--intro-progress)); transform-origin: left; }
 @media (orientation: portrait) { .intro-stage canvas { object-fit: contain; } .intro-track { height: 270svh; } }
