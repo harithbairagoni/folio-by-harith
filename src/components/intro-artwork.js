@@ -597,10 +597,11 @@ export function createIntroRenderer(canvas) {
 
     // Line endpoints in Scene 1 vs flattened architectural ground line in Scene 2
     const morphToFlat = smoothstep(2.0, 2.7, t);
-    const startX = lerp(95, 110, morphToFlat);
-    const startY = lerp(552, 575, morphToFlat);
-    const endX = lerp(1145, 1170, morphToFlat);
-    const endY = lerp(526, 575, morphToFlat);
+    const surveyEdge = smoothstep(4.35, 5.3, t);
+    const startX = lerp(lerp(95, 110, morphToFlat), 358, surveyEdge);
+    const startY = lerp(lerp(552, 575, morphToFlat), 274, surveyEdge);
+    const endX = lerp(lerp(1145, 1170, morphToFlat), 968, surveyEdge);
+    const endY = lerp(lerp(526, 575, morphToFlat), 238, surveyEdge);
 
     // Pencil draws from 0.0s to 1.52s
     const drawProgress = clamp(t / 1.52, 0, 1);
@@ -1703,33 +1704,30 @@ export function createIntroRenderer(canvas) {
   // =========================================================================
 
   function renderFrame(t) {
-    // Compute crossfade opacities between the 4 scenes
-    const s1Alpha = 1 - smoothstep(2.05, 2.55, t);
-    const s2Alpha = smoothstep(2.05, 2.55, t) * (1 - smoothstep(4.75, 5.25, t));
-    const s3Alpha = smoothstep(4.75, 5.25, t) * (1 - smoothstep(6.65, 7.25, t));
-    const s4Alpha = smoothstep(6.65, 7.25, t);
+    if (ctx.reset) ctx.reset();
+    else canvas.width = W;
+    // Every frame is a pure function of scroll time, including reverse scrubs.
+    const blueprint = smoothstep(1.65, 2.85, t);
+    const survey = smoothstep(4.35, 5.45, t);
+    ctx.drawImage(paperTextureCanvas, 0, 0);
+    drawDraftingWindowShadows(ctx, 1 - blueprint * 0.15);
+    drawScene1PolicyDiagram(ctx, t, 1 - blueprint);
 
-    // 1. Base Parchment Drafting Surface (Scenes 1 & 2)
-    if (s1Alpha + s2Alpha > 0.01) {
-      ctx.drawImage(paperTextureCanvas, 0, 0);
-      drawDraftingWindowShadows(ctx, clamp(s1Alpha + s2Alpha * 0.85, 0, 1));
+    // Let the elevation develop upwards from the pencil's foundation line.
+    if (blueprint > 0 && survey < 1) {
+      const revealHeight = H * blueprint;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 600 - revealHeight, W, revealHeight + 120);
+      ctx.clip();
+      ctx.globalAlpha = smoothstep(0, 0.18, blueprint) * (1 - survey);
+      ctx.drawImage(plantDrawing, 0, 0);
+      ctx.restore();
     }
 
-    // 2. Scene 1: Policy Map, Stamp, Charts & Flasks
-    drawScene1PolicyDiagram(ctx, t, s1Alpha);
-
-    // 3. Scene 2: Architectural Biorefinery Elevation
-    drawScene2BiorefineryBlueprint(ctx, t, s2Alpha);
-
-    // 4. Shared Burnt-Orange Baseline, Colored Pencil & Energy Spark (Scenes 1 -> 2)
-    const baselineAlpha = 1 - smoothstep(4.75, 5.2, t);
-    drawOrangeBaselinePencilAndSpark(ctx, t, baselineAlpha);
-
-    // 5. Scene 3: Topographic Survey Map & Staked Parcel
-    drawScene3SurveyParcel(ctx, t, s3Alpha);
-
-    // 6. Scene 4: Cosmic Amber Space, Stardust & Luminous Glass Sphere
-    drawScene4AmberSphereFinale(ctx, t, s4Alpha);
+    drawScene3SurveyParcel(ctx, t, survey);
+    // Carry the same copper stroke into the first surveyed edge.
+    drawOrangeBaselinePencilAndSpark(ctx, t, 1 - smoothstep(5.15, 5.65, t));
 
     // Subtle cinematic vignette across all scenes
     const vig = ctx.createRadialGradient(W * 0.5, H * 0.5, W * 0.36, W * 0.5, H * 0.5, W * 0.72);
@@ -1741,5 +1739,9 @@ export function createIntroRenderer(canvas) {
 
   paperTextureCanvas = buildPaperTexture();
   topoMapCacheCanvas = buildTopoMapCache();
+  const plantDrawing = document.createElement("canvas");
+  plantDrawing.width = W;
+  plantDrawing.height = H;
+  drawScene2BiorefineryBlueprint(plantDrawing.getContext("2d"), 0, 1);
   return renderFrame;
 }
