@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import PortfolioIntro, { IntroNameReveal } from "./PortfolioIntro";
+import { BlurFade } from "./ui/blur-fade";
+import { useContext, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -41,6 +43,7 @@ function TidyLogo() {
 }
 
 function Hero() {
+  const showName = useContext(IntroNameReveal);
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const pointer = useMotionValue(0);
@@ -98,9 +101,9 @@ function Hero() {
       </motion.div>
       <div className="hero-grain" aria-hidden="true" />
       <motion.div className="hero-copy" style={reduced ? {} : { y: copyY }}>
-        <p className="hero-intro">
+        <div key={String(showName)} style={{ visibility: showName ? "visible" : "hidden" }}><BlurFade initial={reduced ? false : "hidden"}><p className="hero-intro">
           <span /> Harith Bairagoni
-        </p>
+        </p></BlurFade></div>
         <h1>
           I like problems
           <br />
@@ -775,7 +778,7 @@ export default function PremiumPortfolio() {
         )}
       </AnimatePresence>
       <main id="main">
-        <Hero />
+        <PortfolioIntro><Hero /></PortfolioIntro>
         <div className="intention-strip">
           <span>Engineering mindset.</span>
           <span>People first.</span>

@@ -1312,6 +1312,11 @@ export function createIntroRenderer(canvas) {
     // 2. Glowing Orange-Gold Survey Boundary Lines
     const glowPulse = 0.75 + Math.sin(t * 7) * 0.25;
     ctx.save();
+    // Trace the parcel, then hold the closed outline before the hero takes over.
+    const perimeter = [pTL, pTR, pBR, pBL, pTL].reduce((sum, point, index, points) =>
+      index ? sum + Math.hypot(point.x - points[index - 1].x, point.y - points[index - 1].y) : 0, 0);
+    ctx.setLineDash([perimeter, perimeter]);
+    ctx.lineDashOffset = perimeter * (1 - smoothstep(5, 6.25, t));
     // Outer luminous aura
     ctx.strokeStyle = `rgba(245, 166, 35, ${0.45 * glowPulse})`;
     ctx.lineWidth = 11;
