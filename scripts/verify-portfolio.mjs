@@ -74,6 +74,16 @@ try {
         .map((image) => image.src),
       h1: document.querySelector("h1")?.innerText,
     }));
+    await page.locator(".studio-thesis").getByRole("link", { name: /Explore/ }).click();
+    const nextProject = page.getByRole("button", { name: "Next project" });
+    await nextProject.click(); // STATS
+    await nextProject.click(); // SheetGPT
+    await nextProject.click(); // ColdConnect
+    await page.getByRole("tab", { name: /Rehearse/ }).click();
+    await page.getByRole("heading", { name: "A short, human introduction." }).waitFor();
+    await page.getByRole("tab", { name: /Follow through/ }).click();
+    await page.getByRole("heading", { name: "Leave with a next step." }).waitFor();
+    await nextProject.click(); // TidyRow
     await page.getByRole("button", { name: "Clean this sample" }).click();
     const clean = await page.locator(".csv-artifact tbody tr").count();
     if (clean !== 3)
@@ -81,35 +91,25 @@ try {
     await page.getByRole("button", { name: "Reset sample" }).click();
     if ((await page.locator(".csv-artifact tbody tr").count()) !== 4)
       throw new Error(`${name}: reset failed`);
-    await page.getByRole("tab", { name: /Rehearse/ }).click();
-    await page
-      .getByRole("heading", { name: "A short, human introduction." })
-      .waitFor();
-    await page.getByRole("tab", { name: /Follow through/ }).click();
-    await page
-      .getByRole("heading", { name: "Leave with a next step." })
-      .waitFor();
-    await page.getByRole("tab", { name: /Prepare/ }).click();
     const points = [];
     for (const selector of [
-      ".premium-hero",
-      ".tidy-spread",
-      ".cold-spread",
+      ".studio",
       ".sequence-ethanol",
       ".landsafe-chapter",
       ".political-chapter",
       ".about-section",
+      ".portfolio-photos",
       "#contact",
     ]) {
       const box = await page.locator(selector).boundingBox();
       const absolute = (box?.y || 0) + (await page.evaluate(() => scrollY));
       const span =
-        selector === ".sequence-ethanol" && reducedMotion !== "reduce" && width > 760 && height > 700
+        selector === ".studio" || (selector === ".sequence-ethanol" && reducedMotion !== "reduce" && width > 760 && height > 700)
           ? Math.max(0, (box?.height || 0) - height)
           : 0;
       const positions =
-        selector === ".premium-hero"
-          ? [0, 0.35, 0.7]
+        selector === ".studio"
+          ? [0, 0.2, 0.48]
           : span
             ? [0, 0.25, 0.5, 0.75, 1]
             : [0];
@@ -141,11 +141,11 @@ try {
       await page.keyboard.press("Escape");
       await page.locator("#mobile-navigation").waitFor({ state: "detached" });
     }
-    await page.locator(".sequence-ethanol").getByRole("button", { name: "View workflow diagram" }).click();
-    await page.getByRole("button", { name: "Mechanical", exact: true }).click();
-    await page.locator(".sequence-ethanol .plant-art[data-track='1']").first().waitFor();
+    const ethanol = page.locator(".sequence-ethanol");
+    await ethanol.getByRole("button", { name: "Mechanical", exact: true }).click();
+    await ethanol.locator(".plant-art[data-track='1']").waitFor();
     await page.screenshot({ path: `${output}/${name}-selected-workstream.png` });
-    await page.getByRole("button", { name: "Overview", exact: true }).click();
+    await ethanol.getByRole("button", { name: "Overview", exact: true }).click();
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(300);
     await page.screenshot({
@@ -155,7 +155,7 @@ try {
     results.push({ name, ...opening, cleanRows: clean, webgl: (await page.locator(".plant-canvas[data-ready=true]").count()) > 0, points });
     await context.close();
   }
-  const context = await safeContext({ viewport: { width: 390, height: 844 } });
+  const context = await safeContext({ viewport: { width: 1440, height: 1000 } });
   await context.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {
@@ -166,7 +166,7 @@ try {
   });
   const page = await context.newPage();
   await page.goto(baseURL, { waitUntil: "networkidle" });
-  await page.locator(".sequence-ethanol").getByRole("button", { name: "View workflow diagram" }).click();
+  await page.locator(".sequence-ethanol .story-plant-poster").scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
   await page.screenshot({
     path: `output/no-webgl.png`.replace("output/", `${output}/`),

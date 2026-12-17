@@ -1,23 +1,18 @@
-import PortfolioIntro, { IntroNameReveal } from "./PortfolioIntro";
-import { BlurFade } from "./ui/blur-fade";
-import { useContext, useEffect, useRef, useState } from "react";
+import { Studio, FieldNotes, StudioClose } from "./Studio";
+import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from "motion/react";
 import {
-  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   Check,
   CheckCheck,
   FileSpreadsheet,
-  GitBranch,
   Layers3,
   Mail,
   Menu,
@@ -28,134 +23,9 @@ import {
 import "./premium-portfolio.css";
 import portfolio from "../../portfolio.json";
 import ExperienceStories from "./ExperienceStories";
+import "./studio.css";
 
 const spring = { type: "spring" as const, bounce: 0, duration: 0.4 };
-
-function TidyLogo() {
-  return (
-    <span className="tidy-logo">
-      <img src="/brand/tidyrow-icon.svg" width="42" height="42" alt="" />
-      <span>
-        Tidy<span>Row</span>
-      </span>
-    </span>
-  );
-}
-
-function Hero() {
-  const showName = useContext(IntroNameReveal);
-  const ref = useRef<HTMLElement>(null);
-  const reduced = useReducedMotion();
-  const pointer = useMotionValue(0);
-  const pointerSpring = useSpring(pointer, { stiffness: 110, damping: 28 });
-  const rearX = useTransform(pointerSpring, [-1, 1], [8, -8]);
-  const subjectX = useTransform(pointerSpring, [-1, 1], [-6, 6]);
-  const foregroundX = useTransform(pointerSpring, [-1, 1], [-11, 11]);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 230, damping: 32, mass: 0.45 });
-  const orbitTurn = useTransform(progress, [0, 0.8, 1], [0, 52, 56]);
-  const orbitZoom = useTransform(progress, [0, 1], [1, 1.16]);
-  const copyY = useTransform(progress, [0, 1], [0, -28]);
-  const portraitY = useTransform(progress, [0, 1], [0, 110]);
-  const lightY = useTransform(progress, [0, 1], [0, -55]);
-  const noteY = useTransform(progress, [0, 1], [0, -65]);
-  return (
-    <section
-      ref={ref}
-      className="premium-hero"
-      id="top"
-      data-sc-act="flow"
-      onPointerMove={(event) => {
-        if (
-          reduced ||
-          !window.matchMedia("(hover: hover) and (pointer: fine)").matches
-        )
-          return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        pointer.set(((event.clientX - bounds.left) / bounds.width - 0.5) * 2);
-      }}
-      onPointerLeave={() => pointer.set(0)}
-    >
-      <motion.div
-        aria-hidden="true"
-        className="hero-orbit"
-        style={reduced ? {} : { y: lightY, x: rearX }}
-      />
-      <motion.div
-        aria-hidden="true"
-        className="hero-sculpture"
-        style={reduced ? {} : { x: rearX, y: lightY, rotate: orbitTurn, scale: orbitZoom }}
-      >
-        <div className="sculpture-orbit sculpture-orbit-one" />
-        <div className="sculpture-orbit sculpture-orbit-two" />
-        <div className="sculpture-orbit sculpture-orbit-three" />
-        <div className="sculpture-core">
-          <span className="sculpture-highlight" />
-        </div>
-        <span className="sculpture-bead sculpture-bead-one" />
-        <span className="sculpture-bead sculpture-bead-two" />
-        <span className="sculpture-bead sculpture-bead-three" />
-      </motion.div>
-      <div className="hero-grain" aria-hidden="true" />
-      <motion.div className="hero-copy" style={reduced ? {} : { y: copyY }}>
-        <div key={String(showName)} style={{ visibility: showName ? "visible" : "hidden" }}><BlurFade initial={reduced ? false : "hidden"}><p className="hero-intro">
-          <span /> Harith Bairagoni
-        </p></BlurFade></div>
-        <h1>
-          I like problems
-          <br />
-          without an
-          <br />
-          <span>instruction manual.</span>
-        </h1>
-        <p className="hero-description">
-          From plant operations to products, I turn unfamiliar problems into a
-          useful next step.
-        </p>
-        <div className="hero-actions">
-          <a className="premium-button light" href="#work">
-            Explore my work <ArrowUpRight size={18} />
-          </a>
-          <a className="hero-text-link" href="#about">
-            A little about me <ArrowRight size={16} />
-          </a>
-        </div>
-        <p className="original-hook">Strategy, products &amp; execution.</p>
-      </motion.div>
-      <motion.div
-        className="hero-portrait"
-        style={reduced ? {} : { y: portraitY, x: subjectX }}
-      >
-        <img
-          src="/photos/harith-cutout.webp"
-          alt="Harith, hand on his chin, thinking through a problem"
-          width="1088"
-          height="1445"
-          fetchPriority="high"
-        />
-      </motion.div>
-      <motion.div
-        className="hero-note"
-        style={reduced ? {} : { y: noteY, x: foregroundX }}
-      >
-        <GitBranch size={20} />
-        <p>
-          Different worlds.
-          <br />
-          <strong>The same curiosity.</strong>
-        </p>
-        <span>Engineering · Research · Building</span>
-      </motion.div>
-      <div className="hero-floor" aria-hidden="true" />
-      <div className="hero-bottom">
-        <span>Open to meaningful problems</span>
-      </div>
-    </section>
-  );
-}
 
 type SampleRow = { name: string; city: string; amount: string };
 const originalRows: SampleRow[] = [
@@ -386,86 +256,6 @@ function ColdExample() {
   );
 }
 
-function SelectedWork() {
-  return (
-    <section id="work" className="selected-work section-pad">
-      <div className="work-introduction">
-        <p className="section-kicker">SELECTED WORK</p>
-        <h2>
-          Building a business.
-          <br />
-          Improving <span>how work gets done.</span>
-        </h2>
-        <a className="underlined-link" href="#experience">See my experience in motion <ArrowDownRight size={17} /></a>
-      </div>
-      <div className="operating-projects">
-        <article>
-          <p className="section-kicker">LANDSAFE · CO-FOUNDER</p>
-          <h3>From the first enquiry to a property report</h3>
-          <p>I led customer acquisition, sales and delivery for our property verification service. Bringing surveyors and legal reviewers into one process cut turnaround by 40%.</p>
-          <strong>₹4 lakh <small>in early revenue</small></strong>
-          <a className="underlined-link" href="#landsafe">Explore the verification process <ArrowRight size={17} /></a>
-        </article>
-        <article>
-          <p className="section-kicker">MANUFACTURING · PROJECT INTERN</p>
-          <h3>More components from each cutting tool</h3>
-          <p>I used Taguchi analysis to choose machining parameters, then ran validation trials. Output rose from 20 components per tool cycle to 25.</p>
-          <strong>30% <small>longer cutting-tool life</small></strong>
-        </article>
-      </div>
-      <article className="project-spread tidy-spread" data-sc-act="flow">
-        <div className="project-copy">
-          <TidyLogo />
-          <h3>
-            Messy spreadsheets.
-            <br />
-            Clearer decisions.
-          </h3>
-          <p>
-            I built TidyRow solo to turn messy spreadsheets into structured data,
-            with one-click formatting for HubSpot and Salesforce. Designed for
-            less technical analysts, it was tested with real company sales and
-            performance files and includes a demo file to try.
-          </p>
-          <div className="project-meta">
-            <span>Product thinking</span>
-            <span>Workflow design</span>
-          </div>
-          <a className="underlined-link" href="#tidyrow-example">
-            Try the cleanup example <ArrowUpRight size={17} />
-          </a>
-        </div>
-        <TidyExample />
-      </article>
-      <article className="project-spread cold-spread" data-sc-act="flow">
-        <ColdExample />
-        <div className="project-copy">
-          <span className="cold-wordmark">ColdConnect</span>
-          <h3>
-            Good conversations
-            <br />
-            start before
-            <br />
-            the introduction.
-          </h3>
-          <p>
-            I built ColdConnect solo to keep track of professional connections:
-            prepare relevant questions, plan LinkedIn and Gmail follow-ups, and
-            organize the next meeting. Built from a personal need and self-tested.
-          </p>
-          <div className="project-meta">
-            <span>AI &amp; product</span>
-            <span>Conversation design</span>
-          </div>
-          <a className="underlined-link" href="#coldconnect-example">
-            Explore the conversation <ArrowUpRight size={17} />
-          </a>
-        </div>
-      </article>
-    </section>
-  );
-}
-
 const books = [
   {
     title: "Zero to One",
@@ -508,6 +298,58 @@ const books = [
     lend: "Someone standing at the edge of an unfamiliar beginning.",
   },
 ];
+const principles = [
+  ["Start in the field", "I compared what I heard across 15 constituencies with booth-level data before recommending where to focus.", "political-analysis"],
+  ["Find the bottleneck", "Reviewing spend on 60 cutting tools narrowed my experiments to seven end mills.", "tata"],
+  ["Make ownership visible", "At the plant, every outstanding action had an owner we could check in with the next morning.", "ethanol"],
+  ["Make the process repeatable", "At LandSafe, we used the same 30+ checks to review legal, spatial and on-site evidence.", "landsafe"],
+  ["Build the missing tool", "I built SheetGPT to let people describe CSV cleanup in everyday language.", "sheetgpt"],
+  ["Stay close to the customer", "Selling and delivering LandSafe’s first ₹4 lakh of work showed me which questions a buyer needed the report to answer.", "landsafe"],
+];
+
+function Approach() {
+  return <section className="approach section-pad">
+    <h2>How I approach an unfamiliar problem.</h2>
+    <div>{principles.map(([title,example,anchor])=><details key={title}>
+      <summary>{title}</summary><p>{example}</p>
+      <a href={"#"+anchor}>Explore the work ↗</a>
+    </details>)}</div>
+  </section>
+}
+
+function Achievements() {
+  return <section className="honours section-pad">
+    <h2>Beyond the job description.</h2>
+    <ul>
+      <li><b>1st of 10 teams</b>Our jewellery pricing strategy won Fashion Boardroom. We shared a ₹15,000 prize.</li>
+      <li><b>Startup Weekend winner</b>I won the entrepreneurship challenge at Masters’ Union and received ₹5,000.</li>
+      <li><b>3rd of 150 students</b>I earned a bronze medal in my first year of mechanical engineering at Vasavi.</li>
+      <li><b>1,000+ attendees</b>I coordinated more than 50 volunteers to run a technical festival.</li>
+      <li><b>Four years as class representative</b>I represented 120+ engineering students and brought department issues to faculty.</li>
+    </ul>
+    <div className="portfolio-photos">
+      <h3>From campus and beyond</h3>
+      <div className="portfolio-photo-grid">
+        <figure className="portfolio-photo-group">
+          <img src="/photos/intake/candid-2.jpg" alt="A large group posing together in an auditorium" loading="lazy" decoding="async" />
+          <figcaption>Group photo</figcaption>
+        </figure>
+        <figure>
+          <img src="/photos/intake/candid-3.jpg" alt="Harith speaking into a microphone while holding the Fashion Boardroom event programme" loading="lazy" decoding="async" />
+          <figcaption>Speaking at Fashion Boardroom</figcaption>
+        </figure>
+        <figure>
+          <img src="/photos/intake/candid-4.jpg" alt="Harith and the Fashion Boardroom team onstage with a participation certificate" loading="lazy" decoding="async" />
+          <figcaption>With the Fashion Boardroom team</figcaption>
+        </figure>
+        <figure className="portfolio-photo-portrait">
+          <img src="/photos/intake/candid-1.jpg" alt="Harith standing beside another person for a portrait" width="486" height="908" loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </section>
+}
+
 function About() {
   const [book, setBook] = useState(0);
   return (
@@ -530,18 +372,23 @@ function About() {
         <div>
           <p className="section-kicker">THE PERSON BEHIND THE WORK</p>
           <h2>
-            Curiosity has been
-            <br />
-            the common thread.
+            I’ve taken a slightly unusual route.
           </h2>
           <p>
             {portfolio.me.bio60}
           </p>
+          <p>I like figuring out where work gets stuck. Some days that means getting a lawyer and a surveyor to look at the same map. Other days it means opening my laptop and writing software.</p>
+          <p>I’m pursuing the PGP in Technology &amp; Business Management at Masters’ Union in Gurugram. Away from my desk, you’ll find me playing badminton or table tennis.</p>
           <a href={`mailto:${portfolio.contact.email}`} className="underlined-link">
             Email Harith <ArrowUpRight size={17} />
           </a>
         </div>
       </div>
+      <figure className="portfolio-stage-photo">
+        <img src="/photos/intake/candid-5.jpg" alt="Harith speaking onstage at Masters’ Union" loading="lazy" decoding="async" />
+        <figcaption>Speaking at Masters’ Union</figcaption>
+      </figure>
+      <FieldNotes />
       <div className="bookshelf">
         <div className="shelf-heading">
           <h3>Books I’d lend a friend.</h3>
@@ -582,36 +429,27 @@ function About() {
 function Contact() {
   return (
     <footer id="contact" className="contact-finale" data-sc-act="flow">
+      <StudioClose />
       <div className="contact-main">
         <p>THE NEXT CONVERSATION</p>
         <h2>
-          Something messy.
-          <br />
-          Something <span>worth solving.</span>
+          What would you take off your plate <span>if you had one more person you could trust?</span>
         </h2>
         <p className="contact-description">
-          I’m open to Founder’s Office, Chief of Staff, Strategy, and Special
-          Projects conversations.
+          I’m looking for a Founder’s Office or Strategy &amp; Operations role where I can work directly with a founder, lead cross-functional projects and build the systems a growing team needs.
         </p>
         <a className="premium-button light" href={`mailto:${portfolio.contact.email}`}>
-          Email Harith <ArrowUpRight size={18} />
+          Let’s talk <ArrowUpRight size={18} />
         </a>
-        <a className="contact-address" href={`mailto:${portfolio.contact.email}`}>
-          {portfolio.contact.email}
-        </a>
+        <a className="contact-address" href={portfolio.contact.resume_url} download="Harith-Bairagoni.pdf">Download résumé ↓</a>
+        <a className="contact-address" href={portfolio.contact.linkedin}>LinkedIn ↗</a>
       </div>
       <div className="footer-line">
         <span>
           Harith Bairagoni <small>© 2026</small>
         </span>
         <div>
-          <a
-            href="https://www.linkedin.com/in/harith-bairagoni-5a100b210/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn <ArrowUpRight size={14} />
-          </a>
+          <a href={`mailto:${portfolio.contact.email}`}>Email Harith <ArrowUpRight size={14} /></a>
           <a
             href="https://github.com/harithbairagoni"
             target="_blank"
@@ -619,6 +457,7 @@ function Contact() {
           >
             GitHub <ArrowUpRight size={14} />
           </a>
+          <a href="/resume.html">Résumé</a>
           <a href="#top">
             Back to top <ArrowUpRight size={14} />
           </a>
@@ -778,16 +617,11 @@ export default function PremiumPortfolio() {
         )}
       </AnimatePresence>
       <main id="main">
-        <PortfolioIntro><Hero /></PortfolioIntro>
-        <div className="intention-strip">
-          <span>Engineering mindset.</span>
-          <span>People first.</span>
-          <span>Useful outcomes.</span>
-          <ArrowDownRight size={25} />
-        </div>
-        <SelectedWork />
+        <Studio tidy={<TidyExample />} cold={<ColdExample />} />
         <ExperienceStories />
+        <Approach />
         <About />
+        <Achievements />
         <Contact />
       </main>
     </div>

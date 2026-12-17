@@ -334,5 +334,13 @@ export default function ExperienceStories() {
       <Sequence kind="land" render={beat=><LandGraphic beat={beat}/>} />
       <Detail id="landsafe-deliverable"><Metrics items={[["40%","shorter verification turnaround"],["₹4 lakh","early-stage revenue"],["20+","properties verified"]]} /><div className="detail-columns"><div><h4>Connect the verification work</h4><p>I created a 30+ parameter property-risk framework, designed a property health report drawing on 74 years of legal precedents, and grew legal and surveying partnerships across Telangana.</p><p>{samples.land.method}</p></div><div><h4>A report with next actions</h4><p>{samples.land.deliverable}</p><p>{samples.land.note}</p></div></div><div className="service-path"><span>Enquiry</span><ArrowRight/><span>Scope</span><ArrowRight/><span>Coordinate specialists</span><ArrowRight/><span>Deliver report</span></div><p>I also led customer acquisition, sales and service delivery. Specialist legal and field checks remained distinct responsibilities.</p></Detail>
     </article>
+    <article className="visual-chapter tooling" id="tata">
+      <div>
+        <span className="experience-company">Tata Sikorsky Aerospace · Manufacturing Engineering</span>
+        <h3>More components from <em>each cutting tool.</em></h3>
+        <p>I used Taguchi analysis to choose machining parameters, then ran validation trials. Output rose from 20 components per tool cycle to 25.</p>
+      </div>
+      <Metrics items={[["30%", "longer cutting-tool life"], ["25", "components per tool cycle after trials"]]} />
+    </article>
   </section>;
 }

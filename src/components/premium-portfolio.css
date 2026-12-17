@@ -1224,6 +1224,60 @@ body {
   height: 27px;
   background: linear-gradient(45deg, #e9e2d5 48%, #f0e9dc 49%);
 }
+.portfolio-stage-photo {
+  max-width: 760px;
+  margin: clamp(36px, 6vw, 76px) auto 0;
+}
+.portfolio-stage-photo img,
+.portfolio-photo-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.portfolio-stage-photo img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 50% 75%;
+}
+.portfolio-stage-photo figcaption,
+.portfolio-photo-grid figcaption {
+  margin-top: 9px;
+  font-size: 0.875rem;
+}
+.portfolio-photos {
+  margin-top: clamp(32px, 5vw, 64px);
+}
+.portfolio-photos h3 {
+  margin-bottom: 18px;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+.portfolio-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+.portfolio-photo-group {
+  grid-column: 1 / -1;
+}
+.portfolio-photo-group img {
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.portfolio-photo-portrait {
+  grid-column: 1 / -1;
+  width: min(100%, 220px);
+}
+@media (max-width: 600px) {
+  .portfolio-photo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portfolio-photo-group img {
+    aspect-ratio: 16 / 10;
+  }
+}
 .about-section {
   padding-top: 120px;
   padding-bottom: 110px;
