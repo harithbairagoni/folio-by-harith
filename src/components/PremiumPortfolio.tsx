@@ -175,6 +175,7 @@ const conversationSteps = [
 
 function ColdExample() {
   const [step, setStep] = useState(0);
+  const reduced = useReducedMotion();
   const current = conversationSteps[step];
   return (
     <div className="cold-artifact" id="coldconnect-example" tabIndex={-1}>
@@ -228,10 +229,10 @@ function ColdExample() {
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
-            initial={{ opacity: 0 }}
+            initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.14 }}
+            exit={reduced ? undefined : { opacity: 0 }}
+            transition={{ duration: reduced ? 0 : 0.14 }}
           >
             <p className="micro-label">{current.prompt}</p>
             <h4>{current.title}</h4>

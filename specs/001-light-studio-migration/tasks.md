@@ -26,8 +26,8 @@
 
 **Independent check:** The review branch builds from a fresh checkout and has the destination's main commit in its history.
 
-- [ ] T007 [US3] Update the existing scripts/verify-portfolio.mjs for the new homepage interaction and run the build and checks in package.json.
-- [ ] T008 [US3] Commit and push the review branch to folio-by-harith and link the branch from the delivery report.
+- [X] T007 [US3] Update the existing scripts/verify-portfolio.mjs for the new homepage interaction and run the build and checks in package.json.
+- [X] T008 [US3] Commit and push the review branch to folio-by-harith and link the branch from the delivery report.
 
 ## Dependencies and implementation strategy
 
