@@ -369,7 +369,7 @@ export function Studio({ tidy, cold }: { tidy: ReactNode; cold: ReactNode }) {
             style={reduced ? {} : { rotateY: turn }}
           >
             <div className="metal-lid" aria-hidden="true">
-              <span>hb.</span>
+              <img src="/studio/laptop-lid.webp" alt="" />
             </div>
             <div className="display">
               <div
@@ -527,7 +527,13 @@ export function StudioClose() {
   return (
     <div ref={ref} className="studio-close" data-visible={visible}>
       <Pass />
-      <div className="closed-laptop" />
+      <div className="closed-laptop" aria-hidden="true">
+        <div className="closed-lid">
+          <div className="closed-screen" />
+          <div className="closed-back" />
+        </div>
+        <div className="closed-base" />
+      </div>
     </div>
   );
 }

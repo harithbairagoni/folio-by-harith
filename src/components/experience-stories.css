@@ -13,6 +13,8 @@
 .visual-chapter.landsafe-chapter { background: #f3eddf; color: #263b32; }
 .visual-chapter.political-chapter { background: #e6e9dd; color: #263b32; }
 .landsafe-wordmark { width: 153px; height: auto; margin-bottom: 23px; }
+.company-wordmark { display: block; width: min(195px, 60%); height: auto; margin-bottom: 14px; }
+.company-wordmark-light { width: min(230px, 68%); background: #f7efdf; padding: 8px 14px; border-radius: 8px; }
 /* The stage holds above native scrolling. Its height is independent of chapter length. */
 .experience-sequence {
   --story-top: 112px;

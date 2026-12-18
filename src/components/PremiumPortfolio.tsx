@@ -336,8 +336,8 @@ function Achievements() {
           <figcaption>Group photo</figcaption>
         </figure>
         <figure>
-          <img src="/photos/intake/candid-3.jpg" alt="Harith speaking into a microphone while holding the Fashion Boardroom event programme" loading="lazy" decoding="async" />
-          <figcaption>Speaking at Fashion Boardroom</figcaption>
+          <img src="/photos/intake/startup-weekend-trophy.webp" alt="Masters’ Union Startup Weekend Winner trophy and Certificate of Appreciation" loading="lazy" decoding="async" />
+          <figcaption>Startup Weekend Winner trophy at Masters’ Union</figcaption>
         </figure>
         <figure>
           <img src="/photos/intake/candid-4.jpg" alt="Harith and the Fashion Boardroom team onstage with a participation certificate" loading="lazy" decoding="async" />

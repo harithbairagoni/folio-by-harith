@@ -320,13 +320,18 @@ body {
 }
 .metal-lid {
   transform: rotateY(180deg);
-  display: grid;
-  place-items: center;
-  background: linear-gradient(120deg, #c3c8ca, #eeefef 40%, #b8bec0 90%);
-  color: #f8faf9;
-  font: 800 6vw Studio;
-  letter-spacing: -0.08em;
-  text-shadow: 0 2px 4px #0003;
+  overflow: hidden;
+  background: #2b2d2f;
+  box-shadow:
+    0 0 0 2px #474b4f,
+    0 0 0 4px #222426,
+    0 20px 35px #14272133;
+}
+.metal-lid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .machine:after {
   content: "";
@@ -338,16 +343,16 @@ body {
   border-radius: 2px 2px 6% 6%/8% 8% 95% 95%;
   background: linear-gradient(
     90deg,
-    #9a9da0,
-    #eee 4%,
-    #c2c6c8 9%,
-    #fff 50%,
-    #c4c8ca 91%,
-    #fafafa 97%,
-    #999
+    #2d3033,
+    #5b6065 4%,
+    #3d4044 9%,
+    #686d73 50%,
+    #3d4044 91%,
+    #5b6065 97%,
+    #2d3033
   );
   box-shadow:
-    inset 0 -7px 4px #3335,
+    inset 0 -7px 4px #1116,
     0 12px 13px #2b372438;
 }
 .display {
@@ -711,24 +716,85 @@ body {
   bottom: 24%;
   right: 6%;
   width: 32%;
-  height: 4%;
-  background: linear-gradient(#e6ebea, #a8acad);
-  border-radius: 3px 3px 20px 20px;
-  box-shadow: 0 8px 14px #233b3030;
-  perspective: 900px;
+  height: 3.6%;
+  perspective: 1100px;
+  perspective-origin: 50% -500%;
+  transform-style: preserve-3d;
 }
-.closed-laptop:before {
+.closed-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #2d3033,
+    #5b6065 4%,
+    #3d4044 9%,
+    #686d73 50%,
+    #3d4044 91%,
+    #5b6065 97%,
+    #2d3033
+  );
+  border-radius: 3px 3px 20px 20px;
+  box-shadow:
+    inset 0 -4px 4px #1116,
+    inset 0 1px 0 #8a909644,
+    0 10px 18px #18272038;
+  transition: box-shadow 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.closed-base:after {
   content: "";
   position: absolute;
-  inset: auto 2% 98%;
-  aspect-ratio: 1.6;
-  background: linear-gradient(145deg, #e1e5e6, #b7bec1);
-  transform-origin: bottom;
-  transition: transform 1.3s;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  width: 16%;
+  height: 28%;
+  background: #232629;
+  border-radius: 0 0 6px 6px;
+}
+.studio-close[data-visible="true"] .closed-base {
+  box-shadow:
+    inset 0 -4px 4px #1118,
+    inset 0 2px 6px #0007,
+    0 6px 12px #18272044;
+}
+.closed-lid {
+  position: absolute;
+  inset: auto 0 92%;
+  aspect-ratio: 1.57;
+  transform-origin: bottom center;
+  transform-style: preserve-3d;
+  transform: rotateX(-16deg);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.studio-close[data-visible="true"] .closed-lid {
+  transform: rotateX(80deg);
+  transition-delay: 0.2s;
+}
+.closed-screen,
+.closed-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
   border-radius: 12px 12px 0 0;
 }
-.studio-close[data-visible="true"] .closed-laptop:before {
-  transform: rotateX(-89deg);
+.closed-screen {
+  background:
+    radial-gradient(circle at 50% 6px, #3a3e44 0 2.5px, transparent 3px),
+    linear-gradient(135deg, #ffffff18 0%, transparent 42%),
+    linear-gradient(180deg, #1b1e21, #121416);
+  box-shadow:
+    inset 0 0 0 5px #111315,
+    0 0 0 1.5px #474b4f,
+    0 0 0 3px #222426;
+}
+.closed-back {
+  transform: rotateX(180deg);
+  background: #2b2d2f url(/studio/laptop-lid.webp) center / cover no-repeat;
+  box-shadow:
+    0 0 0 1.5px #474b4f,
+    0 0 0 3px #222426,
+    0 -2px 6px #0005;
 }
 @media (max-aspect-ratio: 7/5) {
   .studio-thesis {
@@ -944,7 +1010,8 @@ body {
   }
   .studio *,
   .studio-close *,
-  .closed-laptop:before,
+  .closed-lid,
+  .closed-base,
   .prints * {
     animation: none !important;
     transition: none !important;
@@ -1169,6 +1236,34 @@ body {
   gap: 8vw;
   padding-block: var(--section);
   align-items: center;
+}
+.tata-wordmark {
+  display: block;
+  width: min(210px, 60%);
+  height: auto;
+  margin-bottom: 1rem;
+}
+.tooling-breakdown {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+  max-width: 520px;
+}
+.tooling-breakdown > div {
+  border-left: 2px solid #84a692;
+  padding-left: 0.9rem;
+}
+.tooling-breakdown strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.2rem;
+}
+.tooling-breakdown p {
+  font-size: 15px;
+  line-height: 1.5;
 }
 .tooling .experience-role {
   margin-top: 2rem;

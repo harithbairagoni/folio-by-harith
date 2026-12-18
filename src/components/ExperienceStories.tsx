@@ -318,13 +318,13 @@ export default function ExperienceStories() {
   return <section id="experience" className="experience-section visual-experience">
     <div className="experience-preface section-pad"><p>Experience</p><h2>From political research<br /><span>to co-founding LandSafe.</span></h2><span>I started by briefing elected leaders in Telangana. Then I coordinated vendors building an ethanol plant. Today I lead property verification at LandSafe.</span></div>
     <article className="visual-chapter political-chapter" id="political-analysis">
-      <ChapterHeading frame="rastra-sources"><div><span className="experience-company">Rajneethi Strategies (RASTRA)</span><h3>From field notes<br /><em>to a briefing.</em></h3></div><div className="experience-role"><strong>Political Analyst</strong><span>Jun 2023 – Jul 2024</span><p>I turned research from 15 constituencies into briefing notes for ministers and members of the Legislative Council.</p></div></ChapterHeading>
+      <ChapterHeading frame="rastra-sources"><div><img className="company-wordmark" src="/brand/rastra-logo.webp" alt="RASTRA — Rajneethi Strategies" width="330" height="139" /><span className="experience-company">Rajneethi Strategies (RASTRA)</span><h3>From field notes<br /><em>to a briefing.</em></h3></div><div className="experience-role"><strong>Political Analyst</strong><span>Jun 2023 – Jul 2024</span><p>I turned research from 15 constituencies into briefing notes for ministers and members of the Legislative Council.</p></div></ChapterHeading>
       <Sequence kind="research" overrideBeats={nomination ? nominationBeats : undefined} filter={<div className="research-picker" aria-label="Choose a political work sample"><button aria-pressed={!nomination} onClick={()=>setNomination(false)}>Research &amp; briefing</button><button aria-pressed={nomination} onClick={()=>setNomination(true)}>Nomination portfolio</button></div>} render={beat=><ResearchGraphic beat={beat} nomination={nomination}/>} />
       <Detail id="political-deliverable"><div className="detail-columns"><div><h4>Research, prioritize, brief</h4><p>I synthesized intelligence from 15 constituencies during the Telangana Assembly Elections 2023. My work included booth-level analysis, community partnerships, policy research and executive briefing notes for ministers and MLCs.</p><p>Briefing notes supported debate preparation, media messaging and campaign narratives. No electoral outcome is attributed to this work.</p></div><div><h4>Preparing a nomination portfolio</h4><p>I prepared the MLC portfolio sent to the Legislative Council for formal nomination and approval proceedings. I organized profile material, life-event documentation and supporting records into a structured submission.</p><p>My contribution was preparing the document. The subject’s achievements belong to the subject. The animation does not claim nomination approval.</p></div></div><p>Recreated process summaries. Names, personal histories, original pages, voter data and internal campaign material remain private.</p><a className="map-credit" href="/brand/experience-credits.txt" target="_blank" rel="noreferrer">Map: Arjunaraoc / Wikimedia Commons, adapted under CC BY-SA 4.0. Asset credits <ArrowRight size={14}/></a></Detail>
     </article>
     <ChapterBridge kind="ethanol" />
     <article className="visual-chapter ethanol-chapter" id="ethanol">
-      <ChapterHeading frame="ethanol-foundations"><div><span className="experience-company">Vivek Bio Products</span><h3>Building an<br /><em>ethanol plant.</em></h3></div><div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Jul 2025</span><p>I coordinated 20+ vendors across civil works and equipment installation at a ₹152 crore ethanol facility.</p></div></ChapterHeading>
+      <ChapterHeading frame="ethanol-foundations"><div><img className="company-wordmark" src="/brand/vivek-bio-logo.webp" alt="Vivek Bio Products Pvt Ltd" width="508" height="105" /><span className="experience-company">Vivek Bio Products</span><h3>Building an<br /><em>ethanol plant.</em></h3></div><div className="experience-role"><strong>Assistant Project Manager</strong><span>Jul 2024 – Jul 2025</span><p>I coordinated 20+ vendors across civil works and equipment installation at a ₹152 crore ethanol facility.</p></div></ChapterHeading>
       <Sequence kind="ethanol" render={(beat, phase, still) => <PlantGraphic beat={beat} phase={phase} still={still} />} />
       <Detail id="ethanol-deliverable"><Metrics items={[["₹152 Cr","ethanol facility"],["20+","vendors coordinated"],["95%+","schedule adherence"]]} /><div className="detail-columns"><div><h4>Project coordination</h4><p>I worked across site readiness, installation sequencing, vendor coordination and clearance requirements, keeping dependencies and handoffs visible.</p></div><div><h4>Commissioning readiness</h4><p>My résumé reports a 20% improvement in commissioning readiness, a 30% reduction in bottlenecks and a 25% productivity improvement. The animation explains the kind of coordination involved; it does not simulate those results.</p></div></div></Detail>
     </article>
@@ -336,11 +336,31 @@ export default function ExperienceStories() {
     </article>
     <article className="visual-chapter tooling" id="tata">
       <div>
+        <img
+          className="tata-wordmark"
+          src="/brand/tata-sikorsky-logo.webp"
+          alt="Tata Sikorsky Aerospace Ltd."
+          width="284"
+          height="105"
+        />
         <span className="experience-company">Tata Sikorsky Aerospace · Manufacturing Engineering</span>
         <h3>More components from <em>each cutting tool.</em></h3>
-        <p>I used Taguchi analysis to choose machining parameters, then ran validation trials. Output rose from 20 components per tool cycle to 25.</p>
+        <div className="tooling-breakdown">
+          <div>
+            <strong>Role</strong>
+            <p>Project Intern · Feb 2023 – Apr 2023 · Hyderabad</p>
+          </div>
+          <div>
+            <strong>Work done</strong>
+            <p>Identified high-impact carbide tool-optimization opportunities on the shop floor, applied Taguchi analysis to tune machining parameters, and executed validation trials.</p>
+          </div>
+          <div>
+            <strong>Result generated</strong>
+            <p>Extended cutting-tool life by 30%, lifted throughput from 20 to 25 components per tool cycle (+25%), and delivered ₹21.8 lakh ($310K) in annual machining savings.</p>
+          </div>
+        </div>
       </div>
-      <Metrics items={[["30%", "longer cutting-tool life"], ["25", "components per tool cycle after trials"]]} />
+      <Metrics items={[["30%", "longer cutting-tool life"], ["+25%", "production output (20 → 25 per cycle)"], ["₹21.8L", "annual machining savings ($310K)"]]} />
     </article>
   </section>;
 }
